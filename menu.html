@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Galactic’s Finest Pizza.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Orbitron:wght@400..900&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="index.html">Galactic’s Finest Pizza.</a>
+      <nav id="nav" aria-label="Main">
+        <a href="index.html">HOME</a>
+        <a href="menu.html" class="on">THE MENU</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="checkout.html" class="cart-link" aria-label="Cart / checkout"><img src="G7PROJECT/G7ICONS/cart.png" alt=""></a>
+        <a href="login.html">LOG IN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="menu-wrap" id="menu-top">
+      <h1 class="menu-title">THE MENU</h1>
+      <p class="line">Pick a pizza, then choose a size and extras!</p>
+      <h2 class="menu-section">POPULAR PIZZAS</h2>
+      <div class="menu-grid">
+        <a class="item" href="#opt-p1" aria-label="Choose options for Orbit Pizza">
+          <span class="thumb"><img src="G7PROJECT/G7PIZZAS/universe.png" alt="Orbit pizza"></span>
+          <span class="text"><img class="plus" src="G7PROJECT/G7ICONS/add.png" alt=""><span>Orbit Pizza</span><span>$42</span></span>
+        </a>
+        <a class="item" href="#opt-p2" aria-label="Choose options for Hologram">
+          <span class="thumb"><img src="G7PROJECT/G7PIZZAS/hologram.png" alt="Hologram pizza"></span>
+          <span class="text"><img class="plus" src="G7PROJECT/G7ICONS/add.png" alt=""><span>Hologram</span><span>$42</span></span>
+        </a>
+        <a class="item" href="#opt-p3" aria-label="Choose options for Voyager 1">
+          <span class="thumb"><img src="G7PROJECT/G7PIZZAS/voyager.png" alt="Voyager 1 pizza"></span>
+          <span class="text"><img class="plus" src="G7PROJECT/G7ICONS/add.png" alt=""><span>Voyager 1</span><span>$42</span></span>
+        </a>
+        <a class="item" href="#opt-p4" aria-label="Choose options for Kraken Pizza">
+          <span class="thumb"><img src="G7PROJECT/G7PIZZAS/octo.png" alt="Kraken pizza"></span>
+          <span class="text"><img class="plus" src="G7PROJECT/G7ICONS/add.png" alt=""><span>Kraken Pizza</span><span>$42</span></span>
+        </a>
+      </div>
+      <h2 class="menu-section">OTHER PIZZAS</h2>
+      <div class="menu-grid">
+        <a class="item" href="#opt-s1" aria-label="Choose options for Spiral Galaxy Pizza">
+          <span class="thumb"><img src="G7PROJECT/G7PIZZAS/starry.png" alt="Spiral Galaxy pizza"></span>
+          <span class="text"><img class="plus" src="G7PROJECT/G7ICONS/add.png" alt=""><span>Spiral Galaxy Pizza</span><span>$42</span></span>
+        </a>
+        <a class="item" href="#opt-s2" aria-label="Choose options for Garden Planet Pizza">
+          <span class="thumb"><img src="G7PROJECT/G7PIZZAS/green.png" alt="Garden Planet pizza"></span>
+          <span class="text"><img class="plus" src="G7PROJECT/G7ICONS/add.png" alt=""><span>Garden Planet Pizza</span><span>$42</span></span>
+        </a>
+        <a class="item" href="#opt-s3" aria-label="Choose options for Supernova Pizza">
+          <span class="thumb"><img src="G7PROJECT/G7PIZZAS/sun.png" alt="Supernova pizza"></span>
+          <span class="text"><img class="plus" src="G7PROJECT/G7ICONS/add.png" alt=""><span>Supernova Pizza</span><span>$42</span></span>
+        </a>
+        <a class="item" href="#opt-s4" aria-label="Choose options for Portal Pizza">
+          <span class="thumb"><img src="G7PROJECT/G7PIZZAS/mouth.png" alt="Portal pizza"></span>
+          <span class="text"><img class="plus" src="G7PROJECT/G7ICONS/add.png" alt=""><span>Portal Pizza</span><span>$42</span></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Orbit  -->
+    <div class="modal" id="opt-p1">
+      <a class="backdrop" href="#menu-top" aria-label="Close"></a>
+      <form class="sheet" action="checkout.html" method="get" aria-label="Orbit Pizza options">
+        <input type="hidden" name="item" value="p1">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/universe.png" alt=""></div>
+          <div class="info"><h2>Orbit Pizza</h2><p>Pepperoni and mozzarella cheese</p></div>
+          <input class="qty-input" type="number" name="qty" min="1" max="20" value="1" aria-label="Quantity" required>
+          <a class="close" href="#menu-top" aria-label="Close">X</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">Choose one</span></legend>
+          <label class="opt"><input type="radio" name="size" value="regular" checked required><span>Regular</span><span>Included</span></label>
+          <label class="opt"><input type="radio" name="size" value="large"><span>Large</span><span>+$0.42</span></label>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>Extras</legend>
+          <span class="line">Pick up to 3</span>
+          <label class="opt"><input type="checkbox" name="extra" value="cheese"><span>Extra cheese</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="mushrooms"><span>Space mushrooms</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="honey"><span>Hot honey</span><span>+$0.42</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="note-p1">Any requests? <span class="hint inline">(optional)</span></label>
+          <textarea class="notes" id="note-p1" name="note" placeholder="Example: no onions"></textarea>
+        </div>
+        <button class="btn" type="submit">Add to order</button>
+      </form>
+    </div>
+    <!-- Hologram -->
+    <div class="modal" id="opt-p2">
+      <a class="backdrop" href="#menu-top" aria-label="Close"></a>
+      <form class="sheet" action="checkout.html" method="get" aria-label="Hologram options">
+        <input type="hidden" name="item" value="p2">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/hologram.png" alt=""></div>
+          <div class="info"><h2>Hologram</h2><p>Mushrooms, olives, and mozzarella</p></div>
+          <input class="qty-input" type="number" name="qty" min="1" max="20" value="1" aria-label="Quantity" required>
+          <a class="close" href="#menu-top" aria-label="Close">X</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">Choose one</span></legend>
+          <label class="opt"><input type="radio" name="size" value="regular" checked required><span>Regular</span><span>Included</span></label>
+          <label class="opt"><input type="radio" name="size" value="large"><span>Large</span><span>+$0.42</span></label>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>Extras</legend>
+          <span class="line">Pick up to 3</span>
+          <label class="opt"><input type="checkbox" name="extra" value="cheese"><span>Extra cheese</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="mushrooms"><span>Space mushrooms</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="honey"><span>Hot honey</span><span>+$0.42</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="note-p2">Any requests? <span class="hint inline">(optional)</span></label>
+          <textarea class="notes" id="note-p2" name="note" placeholder="Example: no onions"></textarea>
+        </div>
+        <button class="btn" type="submit">Add to order</button>
+      </form>
+    </div>
+    <!-- Voyager 1 -->
+    <div class="modal" id="opt-p3">
+      <a class="backdrop" href="#menu-top" aria-label="Close"></a>
+      <form class="sheet" action="checkout.html" method="get" aria-label="Voyager 1 options">
+        <input type="hidden" name="item" value="p3">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/voyager.png" alt=""></div>
+          <div class="info"><h2>Voyager 1</h2><p>Pepperoni, sausage, and peppers</p></div>
+          <input class="qty-input" type="number" name="qty" min="1" max="20" value="1" aria-label="Quantity" required>
+          <a class="close" href="#menu-top" aria-label="Close">X</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">Choose one</span></legend>
+          <label class="opt"><input type="radio" name="size" value="regular" checked required><span>Regular</span><span>Included</span></label>
+          <label class="opt"><input type="radio" name="size" value="large"><span>Large</span><span>+$0.42</span></label>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>Extras</legend>
+          <span class="line">Pick up to 3</span>
+          <label class="opt"><input type="checkbox" name="extra" value="cheese"><span>Extra cheese</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="mushrooms"><span>Space mushrooms</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="honey"><span>Hot honey</span><span>+$0.42</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="note-p3">Any requests? <span class="hint inline">(optional)</span></label>
+          <textarea class="notes" id="note-p3" name="note" placeholder="Example: no onions"></textarea>
+        </div>
+        <button class="btn" type="submit">Add to order</button>
+      </form>
+    </div>
+    <!-- Kraken -->
+    <div class="modal" id="opt-p4">
+      <a class="backdrop" href="#menu-top" aria-label="Close"></a>
+      <form class="sheet" action="checkout.html" method="get" aria-label="Kraken Pizza options">
+        <input type="hidden" name="item" value="p4">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/octo.png" alt=""></div>
+          <div class="info"><h2>Kraken Pizza</h2><p>Spicy pepperoni and jalapenos</p></div>
+          <input class="qty-input" type="number" name="qty" min="1" max="20" value="1" aria-label="Quantity" required>
+          <a class="close" href="#menu-top" aria-label="Close">X</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">Choose one</span></legend>
+          <label class="opt"><input type="radio" name="size" value="regular" checked required><span>Regular</span><span>Included</span></label>
+          <label class="opt"><input type="radio" name="size" value="large"><span>Large</span><span>+$0.42</span></label>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>Extras</legend>
+          <span class="line">Pick up to 3</span>
+          <label class="opt"><input type="checkbox" name="extra" value="cheese"><span>Extra cheese</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="mushrooms"><span>Space mushrooms</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="honey"><span>Hot honey</span><span>+$0.42</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="note-p4">Any requests? <span class="hint inline">(optional)</span></label>
+          <textarea class="notes" id="note-p4" name="note" placeholder="Example: no onions"></textarea>
+        </div>
+        <button class="btn" type="submit">Add to order</button>
+      </form>
+    </div>
+    <!-- Spiral Galaxy -->
+    <div class="modal" id="opt-s1">
+      <a class="backdrop" href="#menu-top" aria-label="Close"></a>
+      <form class="sheet" action="checkout.html" method="get" aria-label="Spiral Galaxy Pizza options">
+        <input type="hidden" name="item" value="s1">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/starry.png" alt=""></div>
+          <div class="info"><h2>Spiral Galaxy Pizza</h2><p>Blue cheese and garlic</p></div>
+          <input class="qty-input" type="number" name="qty" min="1" max="20" value="1" aria-label="Quantity" required>
+          <a class="close" href="#menu-top" aria-label="Close">X</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">Choose one</span></legend>
+          <label class="opt"><input type="radio" name="size" value="regular" checked required><span>Regular</span><span>Included</span></label>
+          <label class="opt"><input type="radio" name="size" value="large"><span>Large</span><span>+$0.42</span></label>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>Extras</legend>
+          <span class="line">Pick up to 3</span>
+          <label class="opt"><input type="checkbox" name="extra" value="cheese"><span>Extra cheese</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="mushrooms"><span>Space mushrooms</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="honey"><span>Hot honey</span><span>+$0.42</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="note-s1">Any requests? <span class="hint inline">(optional)</span></label>
+          <textarea class="notes" id="note-s1" name="note" placeholder="Example: no onions"></textarea>
+        </div>
+        <button class="btn" type="submit">Add to order</button>
+      </form>
+    </div>
+    <!-- Garden Planet -->
+    <div class="modal" id="opt-s2">
+      <a class="backdrop" href="#menu-top" aria-label="Close"></a>
+      <form class="sheet" action="checkout.html" method="get" aria-label="Garden Planet Pizza options">
+        <input type="hidden" name="item" value="s2">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/green.png" alt=""></div>
+          <div class="info"><h2>Garden Planet Pizza</h2><p>Mushrooms, peppers, onions, and herbs</p></div>
+          <input class="qty-input" type="number" name="qty" min="1" max="20" value="1" aria-label="Quantity" required>
+          <a class="close" href="#menu-top" aria-label="Close">X</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">Choose one</span></legend>
+          <label class="opt"><input type="radio" name="size" value="regular" checked required><span>Regular</span><span>Included</span></label>
+          <label class="opt"><input type="radio" name="size" value="large"><span>Large</span><span>+$0.42</span></label>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>Extras</legend>
+          <span class="line">Pick up to 3</span>
+          <label class="opt"><input type="checkbox" name="extra" value="cheese"><span>Extra cheese</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="mushrooms"><span>Space mushrooms</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="honey"><span>Hot honey</span><span>+$0.42</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="note-s2">Any requests? <span class="hint inline">(optional)</span></label>
+          <textarea class="notes" id="note-s2" name="note" placeholder="Example: no onions"></textarea>
+        </div>
+        <button class="btn" type="submit">Add to order</button>
+      </form>
+    </div>
+    <!--Supernova-->>
+    <div class="modal" id="opt-s3">
+      <a class="backdrop" href="#menu-top" aria-label="Close"></a>
+      <form class="sheet" action="checkout.html" method="get" aria-label="Supernova Pizza options">
+        <input type="hidden" name="item" value="s3">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/sun.png" alt=""></div>
+          <div class="info"><h2>Supernova Pizza</h2><p>Hot sauce and jalapenos</p></div>
+          <input class="qty-input" type="number" name="qty" min="1" max="20" value="1" aria-label="Quantity" required>
+          <a class="close" href="#menu-top" aria-label="Close">X</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">Choose one</span></legend>
+          <label class="opt"><input type="radio" name="size" value="regular" checked required><span>Regular</span><span>Included</span></label>
+          <label class="opt"><input type="radio" name="size" value="large"><span>Large</span><span>+$0.42</span></label>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>Extras</legend>
+          <span class="line">Pick up to 3</span>
+          <label class="opt"><input type="checkbox" name="extra" value="cheese"><span>Extra cheese</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="mushrooms"><span>Space mushrooms</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="honey"><span>Hot honey</span><span>+$0.42</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="note-s3">Any requests? <span class="hint inline">(optional)</span></label>
+          <textarea class="notes" id="note-s3" name="note" placeholder="Example: no onions"></textarea>
+        </div>
+        <button class="btn" type="submit">Add to order</button>
+      </form>
+    </div>
+
+    <!-- Portal pizza options -->
+    <div class="modal" id="opt-s4">
+      <a class="backdrop" href="#menu-top" aria-label="Close"></a>
+      <form class="sheet" action="checkout.html" method="get" aria-label="Portal Pizza options">
+        <input type="hidden" name="item" value="s4">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/mouth.png" alt=""></div>
+          <div class="info"><h2>Portal Pizza</h2><p>Chicken and barbecue sauce</p></div>
+          <input class="qty-input" type="number" name="qty" min="1" max="20" value="1" aria-label="Quantity" required>
+          <a class="close" href="#menu-top" aria-label="Close">X</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">Choose one</span></legend>
+          <label class="opt"><input type="radio" name="size" value="regular" checked required><span>Regular</span><span>Included</span></label>
+          <label class="opt"><input type="radio" name="size" value="large"><span>Large</span><span>+$0.42</span></label>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>Extras</legend>
+          <span class="line">Pick up to 3</span>
+          <label class="opt"><input type="checkbox" name="extra" value="cheese"><span>Extra cheese</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="mushrooms"><span>Space mushrooms</span><span>+$0.42</span></label>
+          <label class="opt"><input type="checkbox" name="extra" value="honey"><span>Hot honey</span><span>+$0.42</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="note-s4">Any requests? <span class="hint inline">(optional)</span></label>
+          <textarea class="notes" id="note-s4" name="note" placeholder="Example: no onions"></textarea>
+        </div>
+        <button class="btn" type="submit">Add to order</button>
+      </form>
+    </div>
+  </main>
+
+</body>
+</html>
