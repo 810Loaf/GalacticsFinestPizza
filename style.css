@@ -400,6 +400,32 @@ h1, h2, h3 {
   font-size: 18px; 
 }
 
+/* FORGOT PASSWD */
+.plain { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 14px; 
+  margin-top: 48px; 
+  text-align: center; 
+}
+.plain .plate { 
+  width: 150px; 
+}
+.plain h1 { 
+  font-size: clamp(26px, 4vw, 40px);
+ }
+.plain p { 
+  max-width: 42ch; 
+  margin: 0; 
+  font-size: 13px; 
+}
+.plain .input { 
+  max-width: 380px; 
+  font-size: 16px; 
+  padding: 12px; 
+}
+
 /* Menu */
 .menu-wrap {
   max-width: 900px;
@@ -656,6 +682,7 @@ textarea.notes {
   font-family: var(--font-head);
   font-size: 24px;
 }
+
 
 /* Checkout */
 .deco {
