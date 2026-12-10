@@ -1,4 +1,6 @@
 # GalacticsFinestPizza
 CSCI 380 Project
 
-Intro to software engineering project we are making a themed pizza ordering website? had design(ui) down so now trying to code it all up
+Intro to Software Engineering (CSCI 380) Final Project. 
+The website simulates an ordinary pizza ordering website, but with an outer space twist to it. 
+Currently transferring from Figma --> HTML&CSS.
