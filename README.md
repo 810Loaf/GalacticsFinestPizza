@@ -9,3 +9,5 @@ The datebase that is being used is "FireBase" under Jeffrey
 
 12/9 - LOGIN AND REGISTRATION 
 12/10 - FORGOT PASSWD 
+
+still needs to add checkout page for both pick up and delivery
