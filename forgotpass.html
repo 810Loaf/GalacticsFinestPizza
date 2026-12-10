@@ -1,15 +1,14 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Forgot password · Galactic’s Finest Pizza.</title>
 
-   <!-- Fonts -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Orbitron:wght@400..900&family=Press+Start+2P&display=swap" rel="stylesheet">
-
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -28,15 +27,63 @@
   </header>
 
   <main>
-    <form class="plain" action="login.html" method="get">
-     <img class="floatingPizza" src="G7PROJECT/G7PIZZAS/mouth.png">
+    <form class="plain" id="resetForm" action="login.html" method="get">
+      <img class="floatingPizza" src="G7PROJECT/G7PIZZAS/mouth.png">
       <h1>FORGOT PASSWORD?</h1>
       <p>Please enter the email address you would like your password reset info to be sent to.</p>
-      <input class="input" type="email" name="email" placeholder="Email address">
+      <input class="input" id="resetEmail" type="email" name="email" placeholder="Email address" autocomplete="email" required>
       <button class="btn mint-solid" type="submit">Send request link</button>
+      <p class="msg" id="msg" role="status"></p>
       <a href="login.html">Back to login</a>
     </form>
   </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import {
+      getAuth,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBkh33vmzdHPi_KteJHmCY0oeI4rC4T0yo",
+      authDomain: "galacticsfinestpizza.firebaseapp.com",
+      projectId: "galacticsfinestpizza",
+      storageBucket: "galacticsfinestpizza.firebasestorage.app",
+      messagingSenderId: "611015090418",
+      appId: "1:611015090418:web:4784628a1418f9e0f5706b",
+      measurementId: "G-50VWVG1QSZ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const form = document.getElementById("resetForm");
+    const msgEl = document.getElementById("msg");
+
+    function showMsg(text, isErr = false) {
+      if (!msgEl) return;
+      msgEl.textContent = text;
+      msgEl.classList.toggle("err", isErr);
+    }
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("resetEmail")?.value.trim() || "";
+
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        return showMsg("Enter a valid email address.", true);
+      }
+
+      try {
+        showMsg("Sending reset link...");
+        await sendPasswordResetEmail(auth, email);
+        showMsg("Reset link sent. Check your inbox.");
+      } catch (err) {
+        showMsg(err.message, true);
+      }
+    });
+  </script>
 
 </body>
 </html>
