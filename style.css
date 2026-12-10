@@ -317,6 +317,87 @@ h1, h2, h3 {
   font-size: 22px; 
 }
 
+/* LOGIN SCREEN */
+.form-wrap { 
+  max-width: 680px; 
+  margin: 90px auto 0; 
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 24px clamp(16px, 5vw, 40px) 36px;
+  background: var(--panel);
+  border: 2px solid #555;
+}
+.box h1 { 
+  font-size: clamp(30px, 4.4vw, 48px); 
+  letter-spacing: 0.05em; 
+}
+.box .floatingPizza { 
+  width: 170px; 
+}
+
+/* ngl im so hungry */
+
+.field { 
+  position: relative; 
+  width: 100%; 
+}
+
+.field img { 
+  position: absolute; 
+  right: 14px; 
+  top: 50%; 
+  height: 36px; 
+  transform: translateY(-50%); 
+}
+
+.input {
+  width: 100%;
+  padding: 18px 56px;
+  border: 1px solid #555;
+  background: var(--paper);
+  color: var(--dark);
+  font: 400 20px Arial, sans-serif;
+  text-align: center;
+  text-transform: none;
+}
+
+.input::placeholder { 
+  color: #999; 
+  text-transform: uppercase; 
+}
+
+.login-row { 
+  display: flex; 
+  justify-content: space-between; 
+  gap: 12px; width: 100%; 
+    font-size: 13px; 
+}
+.login-row label { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  cursor: pointer; }
+.login-row input { 
+  width: 22px; 
+  height: 22px; 
+  accent-color: var(--purple); 
+}
+
+.box .btn.square { 
+  min-width: 280px; 
+  padding: 14px; 
+  font-size: 24px; 
+  border-radius: 0; 
+}
+.box .small { 
+  text-align: center;
+  font-size: 18px; 
+}
 
 /* Menu */
 .menu-wrap {
