@@ -45,3 +45,129 @@
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Create account · Galactic’s Finest Pizza.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Orbitron:wght@400..900&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="index.html">Galactic’s Finest Pizza.</a>
+      <nav id="nav">
+        <a href="index.html">HOME</a>
+        <a href="menu.html">THE MENU</a>
+        <a href="checkout.html" class="cart-link"><img src="G7PROJECT/G7ICONS/cart.png"></a>
+        <a href="login.html" class="on">LOG IN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <img class="deco s1" src="G7PROJECT/G7ICONS/STAR.png">
+    <img class="deco s2" src="G7PROJECT/G7ICONS/STAR.png">
+
+    <div class="form-wrap">
+      <form class="box" id="signupForm" action="index.html" method="get">
+        <h1>CREATE ACCOUNT</h1>
+        <img class="floatingPizza" src="G7PROJECT/G7PIZZAS/starry.png">
+        <div class="field"><input class="input" id="email" type="email" name="email" placeholder="Email address" autocomplete="email" required><img src="G7PROJECT/G7ICONS/user.png"></div>
+        <div class="field"><input class="input" id="password" type="password" placeholder="Password (6+ characters)" minlength="6" autocomplete="new-password" required><img src="G7PROJECT/G7ICONS/passwd.png"></div>
+        <div class="field"><input class="input" id="password2" type="password" placeholder="Repeat password" minlength="6" autocomplete="new-password" required><img src="G7PROJECT/G7ICONS/passwd.png"></div>
+        <button class="btn mint-solid wide" id="signupBtn" type="submit">SIGN UP →</button>
+        <p class="msg" id="msg" role="status"></p>
+        <div class="small">Already have an account? <a href="login.html">Sign in.</a></div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBkh33vmzdHPi_KteJHmCY0oeI4rC4T0yo",
+      authDomain: "galacticsfinestpizza.firebaseapp.com",
+      projectId: "galacticsfinestpizza",
+      storageBucket: "galacticsfinestpizza.firebasestorage.app",
+      messagingSenderId: "611015090418",
+      appId: "1:611015090418:web:4784628a1418f9e0f5706b",
+      measurementId: "G-50VWVG1QSZ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("signupForm");
+    const msgEl = document.getElementById("msg");
+
+    function showMsg(text, isErr = false) {
+      if (!msgEl) return;
+      msgEl.textContent = text;
+      msgEl.classList.toggle("err", isErr);
+    }
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email")?.value.trim() || "";
+      const password = document.getElementById("password")?.value || "";
+      const password2 = document.getElementById("password2")?.value || "";
+
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        return showMsg("Enter a valid email address.", true);
+      }
+      if (password.length < 6) {
+        return showMsg("Use a password with at least 6 characters.", true);
+      }
+      if (password !== password2) {
+        return showMsg("Passwords do not match.", true);
+      }
+
+      try {
+        showMsg("Creating account...");
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+
+        await setDoc(doc(db, "users", cred.user.uid), {
+          uid: cred.user.uid,
+          email: email,
+          username: email.split("@")[0],
+          createdAt: serverTimestamp()
+        });
+
+        showMsg("Account created!");
+        window.location.href = "index.html";
+      } catch (err) {
+        if (err.code === "auth/email-already-in-use") {
+          showMsg("That email is already registered.", true);
+        } else {
+          showMsg(err.message, true);
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
