@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pick up · Galactic’s Finest Pizza.</title>
+
+  <!--fonts-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Pixelify+Sans:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="index.html">Galactic’s Finest Pizza.</a>
+      <nav id="nav" aria-label="Main">
+        <a href="index.html">HOME</a>
+        <a href="menu.html">THE MENU</a>
+        <a href="checkout.html" class="cart-link on" aria-label="Cart / checkout"><img src="G7PROJECT/G7ICONS/cart.png" alt=""></a>
+        <a href="login.html">LOG IN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <img class="deco s1" src="G7PROJECT/G7ICONS/STAR.png" alt="">
+    <img class="deco s2" src="G7PROJECT/G7ICONS/STAR.png" alt="">
+    <img class="deco a1" src="G7PROJECT/G7ICONS/ALIENPLAIN.png" alt="">
+    <img class="deco a2" src="G7PROJECT/G7ICONS/ALIENPLAIN.png" alt="">
+
+    <a class="back" href="menu.html"><span aria-hidden="true">←</span> Pick Up</a>
+    <form class="stack" action="track-pickup.html" method="get">
+        <section class="panel">
+          <h2>Pick Up Summary</h2>
+          <div class="line"><div>Orbit Pizza x1<small>Regular</small></div><div>$42</div></div>
+          <p class="note">Example order shown for the demo.</p>
+          <hr>
+          <div class="sum"><span>Subtotal</span><span>$42</span></div>
+          <div class="sum"><span>Tax (4.2%)</span><span>$1.76</span></div>
+          <div class="sum total"><span>Total</span><span>$43.76</span></div>
+        </section>
+
+        <section class="panel">
+          <h2>Pick Up Details</h2>
+          <label class="lbl" for="name">Name for the order</label><input class="field-light" id="name" name="name" required>
+          <label class="lbl" for="notes">Order Notes</label>
+          <textarea class="notes" id="notes" name="notes" placeholder="Anything we should know?"></textarea>
+        </section>
+
+        <section class="panel">
+          <h2>Choose Payment</h2>
+          <div class="pay"><img src="G7PROJECT/G7ICONS/card.png" alt=""><div>Demo card ending in 43770<small>A total of 43.76 will be charged</small></div></div>
+          <details class="other-pay"><summary class="btn ghost">Add Other Payment +</summary><p>Only the demo card is available for now.</p></details>
+        </section>
+      <button class="place" type="submit">PLACE ORDER - 43.76</button>
+    </form>
+  </main>
+
+</body>
+</html>
