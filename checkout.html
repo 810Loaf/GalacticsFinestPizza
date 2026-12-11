@@ -17,11 +17,10 @@
   <header class="site-header">
     <div class="bar">
       <a class="logo" href="index.html">Galactic’s Finest Pizza.</a>
-      <nav id="nav" aria-label="Main">
+      <nav id="nav">
         <a href="index.html">HOME</a>
         <a href="menu.html">THE MENU</a>
-        <a href="gallery.html">GALLERY</a>
-        <a href="checkout.html" class="cart-link on" aria-label="Cart / checkout"><img src="G7PROJECT/G7ICONS/cart.png" alt=""></a>
+        <a href="checkout.html" class="cart-link on"><img src="G7PROJECT/G7ICONS/cart.png" alt=""></a>
         <a href="login.html">LOG IN</a>
       </nav>
     </div>
@@ -33,136 +32,48 @@
     <img class="deco a1" src="G7PROJECT/G7PIZZAS/alien-small.png" alt="">
     <img class="deco a2" src="G7PROJECT/G7PIZZAS/alien-small.png" alt="">
 
-    <a class="back" href="menu.html"><span aria-hidden="true">←</span> Checkout</a>
+    <a class="back" href="menu.html"><span>←</span> Checkout</a>
     <form class="stack" action="track.html" method="get">
-        <section class="panel">
-          <h2>Order Summary</h2>
-          <div class="line"><div>Orbit Pizza x1<small>Regular</small></div><div>$42</div></div>
-          <p class="note">Example order shown for the demo.</p>
-          <hr>
-          <div class="sum"><span>Subtotal</span><span>$42</span></div>
-          <div class="sum"><span>Delivery Fee</span><span>$24</span></div>
-          <div class="sum"><span>Tax (4.2%)</span><span>$1.76</span></div>
-          <div class="sum total"><span>Total</span><span>$67.76</span></div>
-        </section>
+      <section class="panel">
+        <h2>Order Summary</h2>
+        <div class="line"><div>Orbit Pizza x1<small>Regular</small></div><div>$42</div></div>
+        <p class="note">Example order shown for the demo.</p>
+        <hr>
+        <div class="sum"><span>Subtotal</span><span>$42</span></div>
+        <div class="sum"><span>Delivery Fee</span><span>$24</span></div>
+        <div class="sum"><span>Tax (4.2%)</span><span>$1.76</span></div>
+        <div class="sum total"><span>Total</span><span>$67.76</span></div>
+      </section>
 
-        <section class="panel">
-          <h2>Delivery Details</h2>
-          <div class="opts">
-            <label class="when"><input type="radio" name="when" value="asap" checked><img src="G7PROJECT/G7PIZZAS/rocket.png" alt=""><span>Deliver ASAP<br>20-30 light years</span></label>
-            <label class="when"><input type="radio" name="when" value="schedule"><img src="G7PROJECT/G7PIZZAS/calendar.png" alt=""><span>Schedule<br>20-30 light years</span></label>
-          </div>
-          <label class="lbl" for="notes">Delivery Instructions</label>
-          <textarea class="notes" id="notes" name="notes" placeholder="Gate code, apartment, or a note for your space craft rider."></textarea>
-        </section>
+      <section class="panel">
+        <h2>Delivery Details</h2>
+        <div class="opts">
+          <label class="when"><input type="radio" name="when" value="asap" checked><img src="G7PROJECT/G7PIZZAS/rocket.png" alt=""><span>Deliver ASAP<br>20-30 light years</span></label>
+          <label class="when"><input type="radio" name="when" value="schedule"><img src="G7PROJECT/G7PIZZAS/calendar.png" alt=""><span>Schedule<br>20-30 light years</span></label>
+        </div>
+        <label class="lbl" for="notes">Delivery Instructions</label>
+        <textarea class="notes" id="notes" name="notes" placeholder="Gate code, apartment, or a note for your space craft rider."></textarea>
+      </section>
 
-        <section class="panel">
-          <h2>Destination</h2>
-          <label class="lbl" for="name">Name</label><input class="field-light" id="name" name="name" required>
-          <label class="lbl" for="galaxy">Galaxy</label><input class="field-light" id="galaxy" name="galaxy" required>
-          <label class="lbl" for="planet">Planet</label><input class="field-light" id="planet" name="planet" required>
-          <label class="lbl" for="street">Street</label><input class="field-light" id="street" name="street" required>
-        </section>
+      <section class="panel">
+        <h2>Destination</h2>
+        <label class="lbl" for="name">Name</label><input class="field-light" id="name" name="name" required>
+        <label class="lbl" for="galaxy">Galaxy</label><input class="field-light" id="galaxy" name="galaxy" required>
+        <label class="lbl" for="planet">Planet</label><input class="field-light" id="planet" name="planet" required>
+        <label class="lbl" for="street">Street</label><input class="field-light" id="street" name="street" required>
+      </section>
 
-        <section class="panel">
-          <h2>Choose Payment</h2>
-          <div class="pay"><img src="G7PROJECT/G7PIZZAS/card.png" alt=""><div>Demo card ending in 43770<small>A total of 67.76 will be charged</small></div></div>
-          <details class="other-pay"><summary class="btn ghost">Add Other Payment +</summary><p>Only the demo card is available for now.</p></details>
-        </section>
+      <section class="panel">
+        <h2>Choose Payment</h2>
+        <div class="pay"><img src="G7PROJECT/G7PIZZAS/card.png" alt=""><div>Demo card ending in 43770<small>A total of 67.76 will be charged</small></div></div>
+        <details class="other-pay"><summary class="btn ghost">Add Other Payment +</summary><p>Only the demo card is available for now.</p></details>
+      </section>
+
       <button class="place" type="submit">PLACE ORDER - 67.76</button>
     </form>
   </main>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      signOut,
-      sendPasswordResetEmail
-    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBkh33vmzdHPi_KteJHmCY0oeI4rC4T0yo",
-      authDomain: "galacticsfinestpizza.firebaseapp.com",
-      projectId: "galacticsfinestpizza",
-      storageBucket: "galacticsfinestpizza.firebasestorage.app",
-      messagingSenderId: "611015090418",
-      appId: "1:611015090418:web:4784628a1418f9e0f5706b",
-      measurementId: "G-50VWVG1QSZ"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-
-    function ensureAccountBox() {
-      let box = document.getElementById("myAccountPanel");
-      if (box) return box;
-
-      box = document.createElement("section");
-      box.id = "myAccountPanel";
-      box.className = "panel";
-      box.style.maxWidth = "520px";
-      box.style.margin = "24px auto";
-      box.style.display = "none";
-      document.querySelector("main")?.prepend(box);
-      return box;
-    }
-
-    onAuthStateChanged(auth, (currentUser) => {
-      const nav = document.getElementById("nav");
-      const box = ensureAccountBox();
-      if (!nav) return;
-
-      let accountLink = nav.querySelector('a[href="login.html"], a[data-account-link]');
-      if (!accountLink) {
-        accountLink = document.createElement("a");
-        nav.appendChild(accountLink);
-      }
-
-      if (currentUser) {
-        accountLink.href = "#my-account";
-        accountLink.textContent = "MY ACCOUNT";
-        accountLink.dataset.accountLink = "true";
-
-        accountLink.onclick = (e) => {
-          e.preventDefault();
-          box.style.display = box.style.display === "none" ? "block" : "none";
-          box.innerHTML = `
-            <h2>MY ACCOUNT</h2>
-            <p><strong>Email:</strong> ${currentUser.email}</p>
-            <p><strong>Password:</strong> •••••••• (hidden for security)</p>
-            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
-              <button class="btn mint-solid" id="resetPassBtn" type="button">Reset Password Email</button>
-              <button class="btn red" id="logoutBtn" type="button">Log Out</button>
-            </div>
-            <p class="msg" id="accountMsg" role="status" style="margin-top:10px;"></p>
-          `;
-
-          document.getElementById("resetPassBtn")?.addEventListener("click", async () => {
-            const msg = document.getElementById("accountMsg");
-            try {
-              await sendPasswordResetEmail(auth, currentUser.email);
-              if (msg) msg.textContent = "Password reset link sent to " + currentUser.email;
-            } catch (err) {
-              if (msg) msg.textContent = err.message;
-            }
-          });
-
-          document.getElementById("logoutBtn")?.addEventListener("click", async () => {
-            await signOut(auth);
-            box.style.display = "none";
-          });
-        };
-      } else {
-        accountLink.href = "login.html";
-        accountLink.textContent = "LOG IN";
-        accountLink.dataset.accountLink = "true";
-        accountLink.onclick = null;
-        box.style.display = "none";
-      }
-    });
-  </script>
+  <script type="module" src="checkout.js"></script>
 
 </body>
 </html>
