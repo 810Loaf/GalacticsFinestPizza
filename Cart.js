@@ -1,23 +1,34 @@
-//Shopping cart
-
 const KEY = "gfp_cart";
+const ORDER_KEY = "gfp_last_order";
 const TAX_RATE = 0.042;
 const money = (n) => "$" + n.toFixed(2);
 
-export function getCart() {
+/* ---------- storage helpers ---------- */
+
+function read(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) || [];
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
   } catch {
-    return [];
+    return fallback;
   }
 }
 
-function saveCart(cart) {
+function write(key, value) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(cart));
+    localStorage.setItem(key, JSON.stringify(value));
   } catch {
     /* storage unavailable */
   }
+}
+
+/* ---------- cart ---------- */
+
+export function getCart() {
+  return read(KEY, []);
+}
+
+function saveCart(cart) {
+  write(KEY, cart);
 }
 
 export function addToCart({ id, name, price, size = "Regular", qty = 1 }) {
@@ -32,9 +43,74 @@ export function clearCart() {
   saveCart([]);
 }
 
+/* ---------- last placed order (used by the tracking pages) ---------- */
+
+export function getLastOrder() {
+  return read(ORDER_KEY, null);
+}
+
+export function clearLastOrder() {
+  try {
+    localStorage.removeItem(ORDER_KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+/* ---------- totals ---------- */
+
+export function calcTotals(items, deliveryFee = 0) {
+  const empty = items.length === 0;
+  const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const delivery = empty ? 0 : deliveryFee;
+  const tax = Math.round(subtotal * TAX_RATE * 100) / 100;
+  const total = subtotal + delivery + tax;
+  return { subtotal, delivery, tax, total };
+}
+
+export { money };
+
+/* ---------- place order hook ---------- */
+/* Runs when the checkout/pickup form is submitted: saves a snapshot of the
+   order for the tracking page, then empties the cart. */
+
+let hooked = false;
+
+function hookPlaceOrder(deliveryFee) {
+  const form = document.getElementById("placeBtn")?.form;
+  if (!form || hooked) return;
+  hooked = true;
+
+  form.addEventListener("submit", (e) => {
+    const items = getCart();
+    if (items.length === 0) {
+      e.preventDefault();
+      return;
+    }
+
+    const totals = calcTotals(items, deliveryFee);
+    const details = Object.fromEntries(new FormData(form).entries());
+
+    write(ORDER_KEY, {
+      code: "GFP-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+      type: deliveryFee > 0 ? "delivery" : "pickup",
+      placedAt: Date.now(),
+      items,
+      ...totals,
+      details
+    });
+
+    saveCart([]);
+  });
+}
+
+/* ---------- render the cart on checkout / pickup ---------- */
+
 export function renderCart({ deliveryFee = 0 } = {}) {
   const list = document.getElementById("items");
   if (!list) return;
+
+  hookPlaceOrder(deliveryFee);
 
   const cart = getCart();
   list.replaceChildren();
@@ -72,10 +148,7 @@ export function renderCart({ deliveryFee = 0 } = {}) {
   });
 
   const empty = cart.length === 0;
-  const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-  const delivery = empty ? 0 : deliveryFee;
-  const tax = Math.round(subtotal * TAX_RATE * 100) / 100;
-  const total = subtotal + delivery + tax;
+  const { subtotal, delivery, tax, total } = calcTotals(cart, deliveryFee);
 
   const set = (id, text) => {
     const el = document.getElementById(id);
