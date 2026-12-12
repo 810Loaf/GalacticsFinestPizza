@@ -1191,33 +1191,64 @@ main::before {
     right: 24px;
     top: 18%;
   }
-}
-/* NOVA ROCKET */
+/* =================================
+   NOVA ROCKET - PIXEL ART
+================================= */
+
 #nova-rocket {
     position: fixed;
-    top: 18%;
-    left: -100px;
-    width: 75px;
-    height: 105px;
-    z-index: 999999;
+    top: 20%;
+    left: -60px;
+
+    width: 42px;
+    height: 24px;
+
+    z-index: 0;
+    opacity: 0.55;
+
     pointer-events: none;
-    animation: nova-flight 18s linear infinite;
+    user-select: none;
+
+    animation: nova-flight 60s linear infinite;
 }
 
 #nova-rocket svg {
+    display: block;
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 0 10px #38bdf8);
+    shape-rendering: crispEdges;
 }
+
+/* Slow horizontal flight */
 
 @keyframes nova-flight {
     0% {
-        left: -100px;
-        transform: rotate(45deg);
+        left: -60px;
     }
 
     100% {
-        left: calc(100vw + 100px);
-        transform: rotate(45deg);
+        left: calc(100vw + 60px);
+    }
+}
+
+/* Keep website content above the rocket */
+
+header,
+nav,
+main,
+footer,
+section,
+article,
+aside {
+    position: relative;
+    z-index: 1;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    #nova-rocket {
+        animation: none;
+        display: none;
     }
 }
