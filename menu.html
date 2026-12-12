@@ -1,91 +1,279 @@
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  import {
-    getAuth,
-    onAuthStateChanged,
-    signOut,
-    sendPasswordResetEmail
-  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Menu · Galactic’s Finest Pizza.</title>
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyBkh33vmzdHPi_KteJHmCY0oeI4rC4T0yo",
-    authDomain: "galacticsfinestpizza.firebaseapp.com",
-    projectId: "galacticsfinestpizza",
-    storageBucket: "galacticsfinestpizza.firebasestorage.app",
-    messagingSenderId: "611015090418",
-    appId: "1:611015090418:web:4784628a1418f9e0f5706b",
-    measurementId: "G-50VWVG1QSZ"
-  };
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Orbitron:wght@400..900&family=Press+Start+2P&display=swap" rel="stylesheet">
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  function ensureAccountBox() {
-    let box = document.getElementById("myAccountPanel");
-    if (box) return box;
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="index.html">Galactic’s Finest Pizza.</a>
+      <nav id="nav">
+        <a href="index.html">HOME</a>
+        <a href="menu.html" class="on">THE MENU</a>
+        <a href="checkout.html" class="cart-link"><img src="G7PROJECT/G7ICONS/cart.png" alt=""></a>
+        <a href="login.html">LOG IN</a>
+      </nav>
+    </div>
+  </header>
 
-    box = document.createElement("section");
-    box.id = "myAccountPanel";
-    box.className = "panel";
-    box.style.maxWidth = "520px";
-    box.style.margin = "24px auto";
-    box.style.display = "none";
-    document.querySelector("main")?.prepend(box);
-    return box;
-  }
+  <main>
+    <div class="menu-wrap" id="menu">
+      <h1 class="menu-title">THE MENU</h1>
+      <p class="msg" id="addedMsg" role="status"></p>
 
-  onAuthStateChanged(auth, (currentUser) => {
-    const nav = document.getElementById("nav");
-    const box = ensureAccountBox();
-    if (!nav) return;
+      <h2 class="menu-section">PIZZAS</h2>
+      <div class="menu-grid">
 
-    let accountLink = nav.querySelector('a[href="login.html"], a[data-account-link]');
-    if (!accountLink) {
-      accountLink = document.createElement("a");
-      nav.appendChild(accountLink);
-    }
+        <a class="item" href="#orbit">
+          <div class="thumb"><img src="G7PROJECT/G7PIZZAS/universe.png" alt=""></div>
+          <div class="text"><span>Orbit Pizza</span><span>$42</span><span class="plus" aria-hidden="true">+</span></div>
+        </a>
 
-    if (currentUser) {
-      accountLink.href = "#my-account";
-      accountLink.textContent = "MY ACCOUNT";
-      accountLink.dataset.accountLink = "true";
+        <a class="item" href="#octo">
+          <div class="thumb"><img src="G7PROJECT/G7PIZZAS/octo.png" alt=""></div>
+          <div class="text"><span>Octo Pizza</span><span>$42</span><span class="plus" aria-hidden="true">+</span></div>
+        </a>
 
-      accountLink.onclick = (e) => {
-        e.preventDefault();
-        box.style.display = box.style.display === "none" ? "block" : "none";
-        box.innerHTML = `
-          <h2>MY ACCOUNT</h2>
-          <p><strong>Account:</strong> MY ACCOUNT</p>
-          <p><strong>Email:</strong> ${currentUser.email}</p>
-          <p><strong>Password:</strong> •••••••• (hidden for security)</p>
-          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
-            <button class="btn mint-solid" id="resetPassBtn" type="button">Reset Password Email</button>
-            <button class="btn red" id="logoutBtn" type="button">Log Out</button>
+        <a class="item" href="#hologram">
+          <div class="thumb"><img src="G7PROJECT/G7PIZZAS/hologram.png" alt=""></div>
+          <div class="text"><span>Hologram Pizza</span><span>$42</span><span class="plus" aria-hidden="true">+</span></div>
+        </a>
+
+        <a class="item" href="#starry">
+          <div class="thumb"><img src="G7PROJECT/G7PIZZAS/starry.png" alt=""></div>
+          <div class="text"><span>Starry Pizza</span><span>$42</span><span class="plus" aria-hidden="true">+</span></div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- POPUPS -->
+
+    <div class="modal" id="orbit">
+      <a class="backdrop" href="#menu" aria-label="Close"></a>
+      <div class="sheet" data-id="orbit" data-name="Orbit Pizza">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/universe.png" alt=""></div>
+          <div class="info">
+            <h2>ORBIT PIZZA</h2>
+            <p>A planet-sized pie with out-of-this-world toppings.</p>
           </div>
-          <p class="msg" id="accountMsg" role="status" style="margin-top:10px;"></p>
-        `;
+          <a class="close" href="#menu" aria-label="Close">×</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">*</span></legend>
+          <label class="opt"><input type="radio" name="size-orbit" value="Regular" data-price="42" checked><span>Regular</span><span>$42</span></label>
+          <label class="opt"><input type="radio" name="size-orbit" value="Large" data-price="52"><span>Large</span><span>$52</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="qty-orbit">Quantity</label>
+          <input class="qty-input" id="qty-orbit" type="number" min="1" max="20" value="1">
+        </div>
+        <button class="btn add-btn" type="button">ADD TO CART</button>
+      </div>
+    </div>
 
-        document.getElementById("resetPassBtn")?.addEventListener("click", async () => {
-          const msg = document.getElementById("accountMsg");
-          try {
-            await sendPasswordResetEmail(auth, currentUser.email);
-            if (msg) msg.textContent = "Password reset link sent to " + currentUser.email;
-          } catch (err) {
-            if (msg) msg.textContent = err.message;
-          }
-        });
+    <div class="modal" id="octo">
+      <a class="backdrop" href="#menu" aria-label="Close"></a>
+      <div class="sheet" data-id="octo" data-name="Octo Pizza">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/octo.png" alt=""></div>
+          <div class="info">
+            <h2>OCTO PIZZA</h2>
+            <p>Eight slices, eight arms, zero regrets.</p>
+          </div>
+          <a class="close" href="#menu" aria-label="Close">×</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">*</span></legend>
+          <label class="opt"><input type="radio" name="size-octo" value="Regular" data-price="42" checked><span>Regular</span><span>$42</span></label>
+          <label class="opt"><input type="radio" name="size-octo" value="Large" data-price="52"><span>Large</span><span>$52</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="qty-octo">Quantity</label>
+          <input class="qty-input" id="qty-octo" type="number" min="1" max="20" value="1">
+        </div>
+        <button class="btn add-btn" type="button">ADD TO CART</button>
+      </div>
+    </div>
 
-        document.getElementById("logoutBtn")?.addEventListener("click", async () => {
-          await signOut(auth);
-          box.style.display = "none";
-        });
-      };
-    } else {
-      accountLink.href = "login.html";
-      accountLink.textContent = "LOG IN";
-      accountLink.dataset.accountLink = "true";
-      accountLink.onclick = null;
+    <div class="modal" id="hologram">
+      <a class="backdrop" href="#menu" aria-label="Close"></a>
+      <div class="sheet" data-id="hologram" data-name="Hologram Pizza">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/hologram.png" alt=""></div>
+          <div class="info">
+            <h2>HOLOGRAM PIZZA</h2>
+            <p>Shimmering, mysterious, and extra cheesy.</p>
+          </div>
+          <a class="close" href="#menu" aria-label="Close">×</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">*</span></legend>
+          <label class="opt"><input type="radio" name="size-hologram" value="Regular" data-price="42" checked><span>Regular</span><span>$42</span></label>
+          <label class="opt"><input type="radio" name="size-hologram" value="Large" data-price="52"><span>Large</span><span>$52</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="qty-hologram">Quantity</label>
+          <input class="qty-input" id="qty-hologram" type="number" min="1" max="20" value="1">
+        </div>
+        <button class="btn add-btn" type="button">ADD TO CART</button>
+      </div>
+    </div>
+
+    <div class="modal" id="starry">
+      <a class="backdrop" href="#menu" aria-label="Close"></a>
+      <div class="sheet" data-id="starry" data-name="Starry Pizza">
+        <div class="sheet-head">
+          <div class="pic"><img src="G7PROJECT/G7PIZZAS/starry.png" alt=""></div>
+          <div class="info">
+            <h2>STARRY PIZZA</h2>
+            <p>Topped with a whole night sky of flavor.</p>
+          </div>
+          <a class="close" href="#menu" aria-label="Close">×</a>
+        </div>
+        <fieldset class="opt-group">
+          <legend>Size <span class="req">*</span></legend>
+          <label class="opt"><input type="radio" name="size-starry" value="Regular" data-price="42" checked><span>Regular</span><span>$42</span></label>
+          <label class="opt"><input type="radio" name="size-starry" value="Large" data-price="52"><span>Large</span><span>$52</span></label>
+        </fieldset>
+        <div class="opt-group">
+          <label for="qty-starry">Quantity</label>
+          <input class="qty-input" id="qty-starry" type="number" min="1" max="20" value="1">
+        </div>
+        <button class="btn add-btn" type="button">ADD TO CART</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add to cart -->
+  <script type="module">
+    import { addToCart } from "./cart.js";
+
+    const addedMsg = document.getElementById("addedMsg");
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".add-btn");
+      if (!btn) return;
+
+      const sheet = btn.closest(".sheet");
+      const sizeInput = sheet.querySelector('input[type="radio"]:checked');
+      const qty = Math.min(20, Math.max(1, parseInt(sheet.querySelector(".qty-input")?.value, 10) || 1));
+
+      addToCart({
+        id: sheet.dataset.id,
+        name: sheet.dataset.name,
+        price: Number(sizeInput?.dataset.price) || 0,
+        size: sizeInput?.value || "Regular",
+        qty
+      });
+
+      if (addedMsg) addedMsg.textContent = `Added ${qty} × ${sheet.dataset.name} to your cart.`;
+      location.hash = "menu"; // closes the popup
+    });
+  </script>
+
+  <!-- Account / login nav -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signOut,
+      sendPasswordResetEmail
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBkh33vmzdHPi_KteJHmCY0oeI4rC4T0yo",
+      authDomain: "galacticsfinestpizza.firebaseapp.com",
+      projectId: "galacticsfinestpizza",
+      storageBucket: "galacticsfinestpizza.firebasestorage.app",
+      messagingSenderId: "611015090418",
+      appId: "1:611015090418:web:4784628a1418f9e0f5706b",
+      measurementId: "G-50VWVG1QSZ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    function ensureAccountBox() {
+      let box = document.getElementById("myAccountPanel");
+      if (box) return box;
+
+      box = document.createElement("section");
+      box.id = "myAccountPanel";
+      box.className = "panel";
+      box.style.maxWidth = "520px";
+      box.style.margin = "24px auto";
       box.style.display = "none";
+      document.querySelector("main")?.prepend(box);
+      return box;
     }
-  });
-</script>
+
+    onAuthStateChanged(auth, (currentUser) => {
+      const nav = document.getElementById("nav");
+      const box = ensureAccountBox();
+      if (!nav) return;
+
+      let accountLink = nav.querySelector('a[href="login.html"], a[data-account-link]');
+      if (!accountLink) {
+        accountLink = document.createElement("a");
+        nav.appendChild(accountLink);
+      }
+
+      if (currentUser) {
+        accountLink.href = "#my-account";
+        accountLink.textContent = "MY ACCOUNT";
+        accountLink.dataset.accountLink = "true";
+
+        accountLink.onclick = (e) => {
+          e.preventDefault();
+          box.style.display = box.style.display === "none" ? "block" : "none";
+          box.innerHTML = `
+            <h2>MY ACCOUNT</h2>
+            <p><strong>Email:</strong> ${currentUser.email}</p>
+            <p><strong>Password:</strong> •••••••• (hidden for security)</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
+              <button class="btn mint-solid" id="resetPassBtn" type="button">Reset Password Email</button>
+              <button class="btn red" id="logoutBtn" type="button">Log Out</button>
+            </div>
+            <p class="msg" id="accountMsg" role="status" style="margin-top:10px;"></p>
+          `;
+
+          document.getElementById("resetPassBtn")?.addEventListener("click", async () => {
+            const msg = document.getElementById("accountMsg");
+            try {
+              await sendPasswordResetEmail(auth, currentUser.email);
+              if (msg) msg.textContent = "Password reset link sent to " + currentUser.email;
+            } catch (err) {
+              if (msg) msg.textContent = err.message;
+            }
+          });
+
+          document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+            await signOut(auth);
+            box.style.display = "none";
+          });
+        };
+      } else {
+        accountLink.href = "login.html";
+        accountLink.textContent = "LOG IN";
+        accountLink.dataset.accountLink = "true";
+        accountLink.onclick = null;
+        box.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
