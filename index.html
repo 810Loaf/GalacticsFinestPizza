@@ -13,33 +13,34 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="nova-rocket" aria-label="Nova Rocket">
-    <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
-        <!-- Rocket flame -->
-        <path d="M38 105 Q30 125 50 140 Q70 125 62 105"
-              fill="#ff8c00"/>
+<!--Rocket-->
+<div id="nova-rocket" aria-hidden="true">
+    <svg viewBox="0 0 48 28"
+         xmlns="http://www.w3.org/2000/svg"
+         shape-rendering="crispEdges">
 
-        <path d="M43 105 Q40 120 50 130 Q60 120 57 105"
-              fill="#ffdc50"/>
+        <!-- Flame -->
+        <rect x="0" y="12" width="5" height="5" fill="#ffcf55"/>
+        <rect x="5" y="10" width="5" height="9" fill="#ff8c42"/>
 
-        <!-- Rocket body -->
-        <path d="M50 5 C25 25 25 65 35 105
-                 L65 105 C75 65 75 25 50 5Z"
-              fill="#e8edf5" stroke="#7c8da5" stroke-width="2"/>
+        <!-- Main rocket body -->
+        <rect x="10" y="7" width="27" height="15" fill="#e5e7eb"/>
+        <rect x="15" y="4" width="20" height="3" fill="#e5e7eb"/>
+        <rect x="15" y="22" width="20" height="3" fill="#e5e7eb"/>
 
         <!-- Rocket nose -->
-        <path d="M50 5 C38 18 32 32 30 45
-                 L70 45 C68 32 62 18 50 5Z"
-              fill="#ef4444"/>
+        <rect x="37" y="10" width="6" height="9" fill="#dc2626"/>
+        <rect x="34" y="7" width="3" height="15" fill="#dc2626"/>
 
         <!-- Window -->
-        <circle cx="50" cy="60" r="11"
-                fill="#38bdf8" stroke="#64748b" stroke-width="3"/>
+        <rect x="23" y="11" width="5" height="5" fill="#42f5b3"/>
 
-        <!-- Fins -->
-        <path d="M35 80 L15 105 L35 100Z" fill="#ef4444"/>
-        <path d="M65 80 L85 105 L65 100Z" fill="#ef4444"/>
+        <!-- Wings -->
+        <rect x="15" y="1" width="8" height="3" fill="#7770d6"/>
+        <rect x="15" y="25" width="8" height="3" fill="#7770d6"/>
     </svg>
+</div>
+  
 </div>
   <header class="site-header">
     <div class="bar">
