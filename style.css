@@ -892,5 +892,22 @@ textarea.notes {
 /* Pick up page does not need to add more because the menu/ other pages covers it */
 
 /* Pick up page tracking */
+.receipt .line, .receipt .sum { 
+  text-align: left;
+}
 
+.receipt .status {
+  margin: 14px 0 0;
+  font-size: 20px; 
+}
+
+.receipt .code {
+  margin-bottom: 18px; 
+  font-size: 14px; 
+}
+
+.receipt .eta { 
+  font-size: 13px; 
+  text-align: left;
+}
 
