@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Order tracking · Galactic’s Finest Pizza.</title>
+
+  <!--fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Pixelify+Sans:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="index.html">Galactic’s Finest Pizza.</a>
+      <nav id="nav" aria-label="Main">
+        <a href="index.html">HOME</a>
+        <a href="menu.html">THE MENU</a>
+        <a href="checkout.html" class="cart-link" aria-label="Cart / checkout"><img src="G7PROJECT/G7ICONS/cart.png" alt=""></a>
+        <a href="login.html">LOG IN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="track">
+      <div>
+        <h1>We’re making it right now!</h1>
+        <div class="dest"><h2>Pick Up</h2><p>Your pizza will be waiting at the counter.</p></div>
+      </div>
+      <div class="receipt">
+        <img class="alien-pizza" src="G7PROJECT/G7ICONS/ALIENPIZZA.png" alt="">
+        <h2>Fake Receipt</h2>
+        <div class="code">@42$5842$1!342</div>
+        <div class="line"><div>Orbit Pizza x1<small>Regular</small></div><div>$43.76</div></div>
+        <hr>
+        <div class="sum"><span>Subtotal</span><span>$42</span></div>
+        <div class="sum"><span>Tax (4.2%)</span><span>$1.76</span></div>
+        <div class="sum.total"><span>Total</span><span>$43.76</span></div>
+        <hr>
+        <div class="eta">Pick up time: 20 minutes</div>
+        <p class="status"><b>Pick Up Status:</b><br>In Progress</p>
+      </div>
+    </div>
+    <div class="progress" role="img" aria-label="Order progress"><div class="fill"></div></div>
+    <div class="cancel-wrap"><a class="btn red" href="index.html">CANCEL ORDER</a></div>
+  </main>
+
+</body>
+</html>
