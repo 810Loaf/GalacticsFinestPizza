@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Order tracking · Galactic’s Finest Pizza.</title>
+
+  <!--fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Pixelify+Sans:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="index.html">Galactic’s Finest Pizza.</a>
+      <nav id="nav" aria-label="Main">
+        <a href="index.html">HOME</a>
+        <a href="menu.html">THE MENU</a>
+        <a href="checkout.html" class="cart-link" aria-label="Cart / checkout"><img src="G7PROJECT/G7ICONS/cart.png" alt=""></a>
+        <a href="login.html">LOG IN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Shown when there is no saved order -->
+    <div class="track" id="noOrder" hidden>
+      <div>
+        <h1>No order found</h1>
+        <div class="dest"><p>Looks like you haven’t placed an order yet. <a href="menu.html">Head to the menu</a> to get started.</p></div>
+      </div>
+    </div>
+
+    <!-- Shown when there is an order -->
+    <div id="orderView" hidden>
+      <div class="track">
+        <div>
+          <h1 id="headline">We’re making it right now!</h1>
+          <div class="dest">
+            <h2>Delivering To</h2>
+            <p id="destination"></p>
+            <p id="instructions" hidden></p>
+          </div>
+        </div>
+
+        <div class="receipt">
+          <img class="alien-pizza" src="G7PROJECT/G7ICONS/ALIENPIZZA.png" alt="">
+          <h2>Fake Receipt</h2>
+          <div class="code" id="orderCode"></div>
+
+          <div id="receiptItems"></div>
+          <hr>
+          <div class="sum"><span>Subtotal</span><span id="rSubtotal"></span></div>
+          <div class="sum"><span>Delivery Fee</span><span id="rDelivery"></span></div>
+          <div class="sum"><span>Tax (4.2%)</span><span id="rTax"></span></div>
+          <div class="sum total"><span>Total</span><span id="rTotal"></span></div>
+          <hr>
+          <div class="eta" id="eta"></div>
+          <p class="status"><b>Delivery Status:</b><br><span id="statusText">In Progress</span></p>
+        </div>
+      </div>
+
+      <div class="progress" role="img" aria-label="Order progress"><div class="fill" id="fill"></div></div>
+      <div class="cancel-wrap"><a class="btn red" id="cancelBtn" href="index.html">CANCEL ORDER</a></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { getLastOrder, clearLastOrder, money } from "./cart.js";
+
+    const DELIVERY_MINUTES = 30;
+    const order = getLastOrder();
+
+    if (!order || order.type !== "delivery") {
+      document.getElementById("noOrder").hidden = false;
+    } else {
+      document.getElementById("orderView").hidden = false;
+
+      // Destination
+      const d = order.details || {};
+      const parts = [d.street, d.planet, d.galaxy].map((s) => (s || "").trim()).filter(Boolean);
+      const dest = document.getElementById("destination");
+      dest.textContent = (d.name ? d.name + " · " : "") + (parts.join(", ") || "Unknown location");
+
+      const notes = (d.notes || "").trim();
+      if (notes) {
+        const el = document.getElementById("instructions");
+        el.textContent = "Note for your rider: " + notes;
+        el.hidden = false;
+      }
+
+      // Receipt
+      document.getElementById("orderCode").textContent = order.code;
+
+      const list = document.getElementById("receiptItems");
+      order.items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "line";
+
+        const left = document.createElement("div");
+        left.textContent = `${item.name} x${item.qty}`;
+        const small = document.createElement("small");
+        small.textContent = item.size;
+        left.append(small);
+
+        const right = document.createElement("div");
+        right.textContent = money(item.price * item.qty);
+
+        row.append(left, right);
+        list.append(row);
+      });
+
+      document.getElementById("rSubtotal").textContent = money(order.subtotal);
+      document.getElementById("rDelivery").textContent = money(order.delivery);
+      document.getElementById("rTax").textContent = money(order.tax);
+      document.getElementById("rTotal").textContent = money(order.total);
+
+      document.getElementById("cancelBtn").addEventListener("click", () => {
+        clearLastOrder();
+      });
+
+      // Progress
+      const totalMs = DELIVERY_MINUTES * 60 * 1000;
+
+      function updateProgress() {
+        const elapsed = Date.now() - order.placedAt;
+        const pct = Math.min(100, Math.max(0, (elapsed / totalMs) * 100));
+        const minsLeft = Math.max(0, Math.ceil((totalMs - elapsed) / 60000));
+
+        document.getElementById("fill").style.width = pct + "%";
+
+        if (pct >= 100) {
+          document.getElementById("headline").textContent = "Your pizza has landed!";
+          document.getElementById("statusText").textContent = "Delivered";
+          document.getElementById("eta").textContent = "Arrival: now";
+          return true;
+        }
+
+        document.getElementById("eta").textContent =
+          `Arrival: ${minsLeft} light year${minsLeft === 1 ? "" : "s"}`;
+        return false;
+      }
+
+      if (!updateProgress()) {
+        const timer = setInterval(() => {
+          if (updateProgress()) clearInterval(timer);
+        }, 15000);
+      }
+    }
+  </script>
+
+</body>
+</html>
