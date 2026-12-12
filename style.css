@@ -91,8 +91,7 @@ h1, h2, h3 {
 }
 
 .msg.err { 
-  color: 
-  var(--error); 
+  color: var(--error); 
 }
 
 /* HEADER LOGO  */
@@ -764,6 +763,28 @@ textarea.notes {
   font-size: 14px;
 }
 
+/* Remove item button (checkout + pickup) */
+.item-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.remove-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--red);
+  font: 500 13px var(--font-body);
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: var(--red);
+  color: #fff;
+}
+
 .note {
   margin: 6px 0 0;
   font-size: 12px;
@@ -889,6 +910,11 @@ textarea.notes {
   letter-spacing: 0.06em;
   cursor: pointer;
 }
+
+.place:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 /* Pick up page does not need to add more because the menu/ other pages covers it */
 
 /* Pick up page tracking */
@@ -910,4 +936,3 @@ textarea.notes {
   font-size: 13px; 
   text-align: left;
 }
-
