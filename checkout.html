@@ -38,3 +38,46 @@
         <h2>Order Summary</h2>
         <div id="items"></div>
         <p class="note" id="emptyMsg" hidden>Your cart is empty. <a href="menu.html">Back to the menu</a></p>
+        <hr>
+        <div class="sum"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="sum"><span>Delivery Fee</span><span id="delivery">$0.00</span></div>
+        <div class="sum"><span>Tax (4.2%)</span><span id="tax">$0.00</span></div>
+        <div class="sum total"><span>Total</span><span id="total">$0.00</span></div>
+      </section>
+
+      <section class="panel">
+        <h2>Delivery Details</h2>
+        <div class="opts">
+          <label class="when"><input type="radio" name="when" value="asap" checked><img src="G7PROJECT/G7PIZZAS/rocket.png" alt=""><span>Deliver ASAP<br>20-30 light years</span></label>
+          <label class="when"><input type="radio" name="when" value="schedule"><img src="G7PROJECT/G7PIZZAS/calendar.png" alt=""><span>Schedule<br>20-30 light years</span></label>
+        </div>
+        <label class="lbl" for="notes">Delivery Instructions</label>
+        <textarea class="notes" id="notes" name="notes" placeholder="Gate code, apartment, or a note for your space craft rider."></textarea>
+      </section>
+
+      <section class="panel">
+        <h2>Destination</h2>
+        <label class="lbl" for="name">Name</label><input class="field-light" id="name" name="name" required>
+        <label class="lbl" for="galaxy">Galaxy</label><input class="field-light" id="galaxy" name="galaxy" required>
+        <label class="lbl" for="planet">Planet</label><input class="field-light" id="planet" name="planet" required>
+        <label class="lbl" for="street">Street</label><input class="field-light" id="street" name="street" required>
+      </section>
+
+      <section class="panel">
+        <h2>Choose Payment</h2>
+        <div class="pay"><img src="G7PROJECT/G7PIZZAS/card.png" alt=""><div>Demo card ending in 43770<small id="chargeNote"></small></div></div>
+        <details class="other-pay"><summary class="btn ghost">Add Other Payment +</summary><p>Only the demo card is available for now.</p></details>
+      </section>
+
+      <button class="place" id="placeBtn" type="submit" disabled>PLACE ORDER</button>
+    </form>
+  </main>
+
+  <script type="module" src="checkout.js"></script>
+  <script type="module">
+    import { renderCart } from "./cart.js";
+    renderCart({ deliveryFee: 24 });
+  </script>
+
+</body>
+</html>
