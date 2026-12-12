@@ -1191,64 +1191,60 @@ main::before {
     right: 24px;
     top: 18%;
   }
-/* =================================
-   NOVA ROCKET - PIXEL ART
-================================= */
+  
+/* ======================================
+   NOVA ROCKET - PIXEL ART BACKGROUND
+====================================== */
 
 #nova-rocket {
-    position: fixed;
-    top: 20%;
-    left: -60px;
+    position: fixed !important;
 
-    width: 42px;
-    height: 24px;
+    top: 22%;
+    left: -80px;
 
-    z-index: 0;
-    opacity: 0.55;
+    width: 64px;
+    height: 32px;
+
+    z-index: 0 !important;
 
     pointer-events: none;
     user-select: none;
 
-    animation: nova-flight 60s linear infinite;
+    opacity: 0.65;
+
+    animation: nova-flight 80s linear infinite;
 }
 
 #nova-rocket svg {
     display: block;
     width: 100%;
     height: 100%;
+
+    image-rendering: pixelated;
     shape-rendering: crispEdges;
 }
 
-/* Slow horizontal flight */
-
-@keyframes nova-flight {
-    0% {
-        left: -60px;
-    }
-
-    100% {
-        left: calc(100vw + 60px);
-    }
-}
-
-/* Keep website content above the rocket */
-
-header,
-nav,
-main,
-footer,
-section,
-article,
-aside {
+/* Website content stays above the rocket */
+body > *:not(#nova-rocket) {
     position: relative;
     z-index: 1;
 }
 
-/* Accessibility */
+/* Slow spaceship movement */
+@keyframes nova-flight {
+    from {
+        left: -80px;
+    }
 
+    to {
+        left: calc(100vw + 80px);
+    }
+}
+
+/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
     #nova-rocket {
-        animation: none;
-        display: none;
+        display: none !important;
+        animation: none !important;
     }
 }
