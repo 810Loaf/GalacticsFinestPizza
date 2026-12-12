@@ -27,28 +27,119 @@
   </header>
 
   <main>
-    <div class="track">
+    <!-- Shown when there is no saved order -->
+    <div class="track" id="noOrder" hidden>
       <div>
-        <h1>We’re making it right now!</h1>
-        <div class="dest"><h2>Pick Up</h2><p>Your pizza will be waiting at the counter.</p></div>
-      </div>
-      <div class="receipt">
-        <img class="alien-pizza" src="G7PROJECT/G7ICONS/ALIENPIZZA.png" alt="">
-        <h2>Fake Receipt</h2>
-        <div class="code">@42$5842$1!342</div>
-        <div class="line"><div>Orbit Pizza x1<small>Regular</small></div><div>$43.76</div></div>
-        <hr>
-        <div class="sum"><span>Subtotal</span><span>$42</span></div>
-        <div class="sum"><span>Tax (4.2%)</span><span>$1.76</span></div>
-        <div class="sum.total"><span>Total</span><span>$43.76</span></div>
-        <hr>
-        <div class="eta">Pick up time: 20 minutes</div>
-        <p class="status"><b>Pick Up Status:</b><br>In Progress</p>
+        <h1>No order found</h1>
+        <div class="dest"><p>Looks like you haven’t placed an order yet. <a href="menu.html">Head to the menu</a> to get started.</p></div>
       </div>
     </div>
-    <div class="progress" role="img" aria-label="Order progress"><div class="fill"></div></div>
-    <div class="cancel-wrap"><a class="btn red" href="index.html">CANCEL ORDER</a></div>
+
+    <!-- Shown when there is an order -->
+    <div id="orderView" hidden>
+      <div class="track">
+        <div>
+          <h1 id="headline">We’re making it right now!</h1>
+          <div class="dest">
+            <h2>Pick Up</h2>
+            <p id="pickupFor">Your pizza will be waiting at the counter.</p>
+          </div>
+        </div>
+
+        <div class="receipt">
+          <img class="alien-pizza" src="G7PROJECT/G7ICONS/ALIENPIZZA.png" alt="">
+          <h2>Fake Receipt</h2>
+          <div class="code" id="orderCode"></div>
+
+          <div id="receiptItems"></div>
+          <hr>
+          <div class="sum"><span>Subtotal</span><span id="rSubtotal"></span></div>
+          <div class="sum"><span>Tax (4.2%)</span><span id="rTax"></span></div>
+          <div class="sum total"><span>Total</span><span id="rTotal"></span></div>
+          <hr>
+          <div class="eta" id="eta">Pick up time: 20 minutes</div>
+          <p class="status"><b>Pick Up Status:</b><br><span id="statusText">In Progress</span></p>
+        </div>
+      </div>
+
+      <div class="progress" role="img" aria-label="Order progress"><div class="fill" id="fill"></div></div>
+      <div class="cancel-wrap"><a class="btn red" id="cancelBtn" href="index.html">CANCEL ORDER</a></div>
+    </div>
   </main>
+
+  <script type="module">
+    import { getLastOrder, clearLastOrder, money } from "./cart.js";
+
+    const PICKUP_MINUTES = 20;
+    const order = getLastOrder();
+
+    if (!order || order.type !== "pickup") {
+      document.getElementById("noOrder").hidden = false;
+    } else {
+      document.getElementById("orderView").hidden = false;
+
+      const name = order.details?.name?.trim();
+      if (name) {
+        document.getElementById("pickupFor").textContent =
+          `Your pizza will be waiting at the counter under the name ${name}.`;
+      }
+
+      document.getElementById("orderCode").textContent = order.code;
+
+      const list = document.getElementById("receiptItems");
+      order.items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "line";
+
+        const left = document.createElement("div");
+        left.textContent = `${item.name} x${item.qty}`;
+        const small = document.createElement("small");
+        small.textContent = item.size;
+        left.append(small);
+
+        const right = document.createElement("div");
+        right.textContent = money(item.price * item.qty);
+
+        row.append(left, right);
+        list.append(row);
+      });
+
+      document.getElementById("rSubtotal").textContent = money(order.subtotal);
+      document.getElementById("rTax").textContent = money(order.tax);
+      document.getElementById("rTotal").textContent = money(order.total);
+
+      document.getElementById("cancelBtn").addEventListener("click", () => {
+        clearLastOrder();
+      });
+
+      const totalMs = PICKUP_MINUTES * 60 * 1000;
+
+      function updateProgress() {
+        const elapsed = Date.now() - order.placedAt;
+        const pct = Math.min(100, Math.max(0, (elapsed / totalMs) * 100));
+        const minsLeft = Math.max(0, Math.ceil((totalMs - elapsed) / 60000));
+
+        document.getElementById("fill").style.width = pct + "%";
+
+        if (pct >= 100) {
+          document.getElementById("headline").textContent = "Your pizza is ready!";
+          document.getElementById("statusText").textContent = "Ready for pick up";
+          document.getElementById("eta").textContent = "Pick up time: now";
+          return true;
+        }
+
+        document.getElementById("eta").textContent =
+          `Pick up time: ${minsLeft} minute${minsLeft === 1 ? "" : "s"}`;
+        return false;
+      }
+
+      if (!updateProgress()) {
+        const timer = setInterval(() => {
+          if (updateProgress()) clearInterval(timer);
+        }, 15000);
+      }
+    }
+  </script>
 
 </body>
 </html>
