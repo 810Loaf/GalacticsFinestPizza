@@ -30,8 +30,10 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Base Background for Everyone */
-*, *::before, *::after { box-sizing: inherit; }
+/* BASE */
+*, *::before, *::after {
+  box-sizing: inherit;
+}
 
 html {
   scroll-padding-top: env(safe-area-inset-top, 0px);
@@ -83,8 +85,10 @@ h1, h2, h3 {
 
 .msg.err { color: var(--error); }
 
-/* HEADER LOGO */
-.site-header { border-bottom: 1px solid var(--ink); }
+/* HEADER */
+.site-header {
+  border-bottom: 1px solid var(--ink);
+}
 
 .bar {
   display: flex;
@@ -171,7 +175,7 @@ h1, h2, h3 {
 
 .btn.wide { min-width: 200px; }
 
-/* INDEX PAGE (HOME PAGE) */
+/* HOME PAGE */
 .hero {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -313,7 +317,7 @@ h1, h2, h3 {
   font-size: 22px;
 }
 
-/* LOGIN SCREEN */
+/* LOGIN */
 .form-wrap {
   max-width: 680px;
   margin: 90px auto 0;
@@ -337,7 +341,6 @@ h1, h2, h3 {
 
 .box .floatingPizza { width: 170px; }
 
-/* ngl im so hungry */
 .field {
   position: relative;
   width: 100%;
@@ -510,7 +513,7 @@ h1, h2, h3 {
   width: 34px;
 }
 
-/* MENU OPTION POPUP */
+/* MENU POPUP */
 .modal {
   position: fixed;
   inset: 0;
@@ -744,11 +747,6 @@ textarea.notes {
   font-size: 22px;
 }
 
-.panel .line small {
-  display: block;
-  font-size: 14px;
-}
-
 /* REMOVE ITEM BUTTON */
 .item-right {
   display: flex;
@@ -896,9 +894,7 @@ textarea.notes {
   cursor: not-allowed;
 }
 
-/* Pick up page does not need to add more because the menu/ other pages covers it */
-
-/* ORDER TRACKING PAGES */
+/* ORDER TRACKING */
 .track {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -1010,7 +1006,7 @@ textarea.notes {
   text-align: center;
 }
 
-/* SMALL SCREENS */
+/* RESPONSIVE */
 @media (max-width: 760px) {
   .hero,
   .track {
@@ -1023,7 +1019,7 @@ textarea.notes {
   }
 }
 
-/* CART ICON BADGE + ADD-TO-CART ANIMATION */
+/* CART BADGE + ANIMATION */
 .cart-badge {
   position: absolute;
   top: -10px;
@@ -1065,7 +1061,7 @@ textarea.notes {
   animation: badge-pop 0.5s ease;
 }
 
-/* STARRY BACKGROUND WITH SHOOTING STARS */
+/* STARRY BACKGROUND */
 body::before,
 body::after {
   content: "";
@@ -1090,7 +1086,7 @@ body::before {
   opacity: 0.9;
 }
 
-/* BIGGER STARS THAT TWINKLE */
+/* BIGGER TWINKLING STARS */
 body::after {
   background-image:
     radial-gradient(circle 4px at 60px 90px, var(--mint) 40%, transparent 100%),
@@ -1147,4 +1143,14 @@ html::after {
     transform: rotate(35deg) translateX(55vw);
     opacity: 0;
   }
+}
+
+/* REMOVE ALL LEFTOVER ROCKETS */
+#nova-rocket,
+#space-rocket,
+main::before {
+  display: none !important;
+  content: none !important;
+  visibility: hidden !important;
+  animation: none !important;
 }
