@@ -917,9 +917,82 @@ textarea.notes {
 }
 /* Pick up page does not need to add more because the menu/ other pages covers it */
 
-/* Pick up page tracking */
+/* Order tracking pages (track.html + track-pickup.html) */
+.track {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: start;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.track h1 {
+  font-size: clamp(26px, 4vw, 48px);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.dest {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+}
+
+.dest h2 {
+  margin-bottom: 10px;
+  color: var(--mint);
+  font-size: clamp(16px, 2vw, 22px);
+  letter-spacing: 0.04em;
+}
+
+.dest p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.dest a {
+  color: var(--mint);
+}
+
+.receipt {
+  position: relative;
+  padding: 28px 30px;
+  border: 1px solid #555;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.receipt .alien-pizza {
+  width: 90px;
+  margin: 0 auto 10px;
+}
+
+.receipt h2 {
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: clamp(18px, 2.4vw, 26px);
+  letter-spacing: 0.04em;
+}
+
+.receipt .code {
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
 .receipt .line, .receipt .sum { 
   text-align: left;
+}
+
+.receipt .line {
+  font-size: 16px;
+}
+
+.receipt .sum.total {
+  margin-top: 8px;
+  font-size: 20px;
 }
 
 .receipt .status {
@@ -935,4 +1008,39 @@ textarea.notes {
 .receipt .eta { 
   font-size: 13px; 
   text-align: left;
+}
+
+.progress {
+  height: 22px;
+  margin: 36px 0 0;
+  overflow: hidden;
+  border: 2px solid var(--panel-edge);
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.progress .fill {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--mint);
+  transition: width 0.6s ease;
+}
+
+.cancel-wrap {
+  margin-top: 28px;
+  text-align: center;
+}
+
+/* Small screens */
+@media (max-width: 760px) {
+  .hero,
+  .track {
+    grid-template-columns: 1fr;
+  }
+
+  .cards,
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
 }
