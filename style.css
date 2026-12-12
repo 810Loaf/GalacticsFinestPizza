@@ -19,7 +19,7 @@
   --error: #ff8a9b;
 
   --font-body: 'Orbitron', 'Segoe UI', sans-serif;
-  --font-head: 'Presst 2P', system-ui, sans-serif;
+  --font-head: 'Press Start 2P', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
   --page-pad: clamp(14px, 4vw, 52px);
 
@@ -33,12 +33,13 @@
 *, *::before, *::after { box-sizing: inherit; }
 html { 
   scroll-padding-top: env(safe-area-inset-top, 0px); 
+  background: var(--bg);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.4;
@@ -1088,15 +1089,6 @@ textarea.notes {
 }
 
 /* Starry background with shooting stars (all pages) */
-
-html {
-  background: var(--bg);
-}
-
-body {
-  background: transparent;
-}
-
 body::before,
 body::after {
   content: "";
@@ -1171,18 +1163,38 @@ html::after {
   100% { transform: rotate(35deg) translateX(55vw); opacity: 0; }
 }
 
+/* Distant rocket: crosses the screen slowly, then rests before the next pass */
+main::before {
+  content: "";
+  position: fixed;
+  top: 18%;
+  left: -60px;
+  z-index: -1;
+  width: 30px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -4 70 38'%3E%3Cpolygon points='6,-2 22,6 6,6' fill='%237b78cc'/%3E%3Cpolygon points='6,32 22,24 6,24' fill='%237b78cc'/%3E%3Cpolygon points='12,9 0,15 12,21' fill='%23ff9d3a'/%3E%3Cpolygon points='12,11.5 5,15 12,18.5' fill='%23ffe36b'/%3E%3Cpath d='M12 6H50Q64 7 69 15Q64 23 50 24H12Z' fill='%23efefef'/%3E%3Cpath d='M52 6.6Q64 8 69 15Q64 22 52 23.4Z' fill='%23c80000'/%3E%3Ccircle cx='37' cy='15' r='5' fill='%2369ffc3' stroke='%237b78cc' stroke-width='2'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: 0.85;
+  pointer-events: none;
+  animation: rocket-pass 40s linear 4s infinite;
+}
+
+@keyframes rocket-pass {
+  0%   { transform: translateX(0); }
+  35%  { transform: translateX(calc(100vw + 120px)); }
+  100% { transform: translateX(calc(100vw + 120px)); }
+}
+
 /* Respect "reduce motion" settings */
 @media (prefers-reduced-motion: reduce) {
   #nav .cart-link.cart-bump img,
   #nav .cart-link.cart-bump .cart-badge,
-  body::after,
-  html::before,
-  html::after {
+  body::after {
     animation: none;
   }
 
   html::before,
-  html::after {
+  html::after,
+  main::before {
     display: none;
   }
 }
