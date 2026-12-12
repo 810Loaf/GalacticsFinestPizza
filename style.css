@@ -19,7 +19,7 @@
   --error: #ff8a9b;
 
   --font-body: 'Orbitron', 'Segoe UI', sans-serif;
-  --font-head: 'Press Start 2P', system-ui, sans-serif;
+  --font-head: 'Presst 2P', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
   --page-pad: clamp(14px, 4vw, 52px);
 
@@ -1089,7 +1089,14 @@ textarea.notes {
 
 /* Starry background with shooting stars (all pages) */
 
-/* static stars */
+html {
+  background: var(--bg);
+}
+
+body {
+  background: transparent;
+}
+
 body::before,
 body::after {
   content: "";
@@ -1102,24 +1109,26 @@ body::after {
 /* small stars */
 body::before {
   background-image:
-    radial-gradient(1px 1px at 20px 30px,   #fff, transparent),
-    radial-gradient(1px 1px at 90px 140px,  #fff, transparent),
-    radial-gradient(1.5px 1.5px at 160px 70px, #cfe8ff, transparent),
-    radial-gradient(1px 1px at 230px 190px, #fff, transparent),
-    radial-gradient(1px 1px at 300px 20px,  #ffe9c7, transparent),
-    radial-gradient(1.5px 1.5px at 340px 120px, #fff, transparent);
-  background-size: 360px 220px;
-  opacity: 0.8;
+    radial-gradient(circle 2px at 20px 30px,   #fff 40%, transparent 100%),
+    radial-gradient(circle 2px at 90px 140px,  #fff 40%, transparent 100%),
+    radial-gradient(circle 2.5px at 160px 70px, #cfe8ff 40%, transparent 100%),
+    radial-gradient(circle 2px at 230px 190px, #fff 40%, transparent 100%),
+    radial-gradient(circle 2px at 300px 20px,  #ffe9c7 40%, transparent 100%),
+    radial-gradient(circle 2.5px at 340px 120px, #fff 40%, transparent 100%),
+    radial-gradient(circle 2px at 50px 200px,  #fff 40%, transparent 100%),
+    radial-gradient(circle 2px at 270px 100px, #cfe8ff 40%, transparent 100%);
+  background-size: 360px 230px;
+  opacity: 0.9;
 }
 
 /* bigger, sparser stars that twinkle */
 body::after {
   background-image:
-    radial-gradient(2px 2px at 60px 90px,   var(--mint), transparent),
-    radial-gradient(2px 2px at 310px 210px, #fff, transparent),
-    radial-gradient(2.5px 2.5px at 520px 60px, var(--sky), transparent),
-    radial-gradient(2px 2px at 700px 300px, #fff, transparent),
-    radial-gradient(2px 2px at 140px 340px, var(--purple), transparent);
+    radial-gradient(circle 4px at 60px 90px,    var(--mint) 40%, transparent 100%),
+    radial-gradient(circle 3.5px at 310px 210px, #fff 40%, transparent 100%),
+    radial-gradient(circle 4px at 520px 60px,   var(--sky) 40%, transparent 100%),
+    radial-gradient(circle 3.5px at 700px 300px, #fff 40%, transparent 100%),
+    radial-gradient(circle 4px at 140px 340px,  var(--purple) 40%, transparent 100%);
   background-size: 780px 420px;
   animation: twinkle 4s ease-in-out infinite alternate;
 }
@@ -1135,9 +1144,9 @@ html::after {
   content: "";
   position: fixed;
   z-index: -1;
-  width: 110px;
-  height: 2px;
-  border-radius: 2px;
+  width: 130px;
+  height: 3px;
+  border-radius: 3px;
   background: linear-gradient(90deg, transparent, #fff);
   opacity: 0;
   pointer-events: none;
