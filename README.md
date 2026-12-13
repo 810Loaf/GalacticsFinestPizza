@@ -7,7 +7,4 @@ The website simulates an ordinary pizza ordering website, but with an outer spac
 Currently transferring from Figma --> HTML&CSS.
 The datebase that is being used is "FireBase" under Jeffrey 
 
-12/11 - FIX MENU & OTHER CONNECTIONS 
-12/12 - IMPLEMENT VARIABLES TO CHECKOUT PAGE TO CORRECTLY SIMULATE ORDERING WEBSITE 
-
-still needs to add checkout page for both pick up and delivery
+12/12-13 - CLEAN UP ANY MINOR ISSUES 
