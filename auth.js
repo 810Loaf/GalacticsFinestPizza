@@ -60,13 +60,13 @@ function ensureAccountBox() {
   box.className = "panel";
   box.style.maxWidth = "520px";
   box.style.margin = "24px auto";
-  box.style.display = "none";
+  box.hidden = true;
   document.querySelector("main")?.prepend(box);
   return box;
 }
 
 function closeBox(box) {
-  box.style.display = "none";
+  box.hidden = true;
 }
 
 function openBox(box, user) {
@@ -83,7 +83,7 @@ function openBox(box, user) {
   `;
 
   document.getElementById("accountEmail").textContent = user.email;
-  box.style.display = "block";
+  box.hidden = false;
 
   document.getElementById("accountClose").addEventListener("click", () => closeBox(box));
 
@@ -130,8 +130,8 @@ onAuthStateChanged(auth, (currentUser) => {
 
     accountLink.onclick = (e) => {
       e.preventDefault();
-      if (box.style.display === "block") closeBox(box);
-      else openBox(box, currentUser);
+      if (box.hidden) openBox(box, currentUser);
+      else closeBox(box);
     };
   } else {
     accountLink.href = "login.html";
