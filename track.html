@@ -60,11 +60,16 @@
           <div class="sum total"><span>Total</span><span id="rTotal"></span></div>
           <hr>
           <div class="eta" id="eta"></div>
-          <p class="status"><b>Delivery Status:</b><br><span id="statusText">In Progress</span></p>
+          <p class="status"><b>Delivery Status:</b><br><span id="statusText">Preparing</span></p>
         </div>
       </div>
 
-      <div class="progress" role="img" aria-label="Order progress"><div class="fill" id="fill"></div></div>
+      <div class="progress-wrap">
+        <img class="marker" id="marker" src="G7PROJECT/G7PIZZAS/universe.png" alt="" aria-hidden="true">
+        <div class="progress" role="img" aria-label="Order progress"><div class="fill" id="fill"></div></div>
+        <ol class="stages" id="stages" aria-label="Order stages"></ol>
+      </div>
+
       <div class="cancel-wrap"><a class="btn red" id="cancelBtn" href="index.html">CANCEL ORDER</a></div>
     </div>
   </main>
@@ -73,6 +78,7 @@
     import { getLastOrder, clearLastOrder, money } from "./cart.js";
 
     const DELIVERY_MINUTES = 30;
+    const STAGES = ["Preparing", "In the oven", "Out for delivery", "Delivered"];
     const order = getLastOrder();
 
     if (!order || order.type !== "delivery") {
@@ -123,6 +129,27 @@
         clearLastOrder();
       });
 
+      // Stage labels under the bar
+      const stagesEl = document.getElementById("stages");
+      STAGES.forEach((label) => {
+        const li = document.createElement("li");
+        li.textContent = label;
+        stagesEl.append(li);
+      });
+
+      function paintStages(pct) {
+        const finished = pct >= 100;
+        const active = finished
+          ? STAGES.length - 1
+          : Math.min(STAGES.length - 1, Math.floor(pct / (100 / STAGES.length)));
+
+        [...stagesEl.children].forEach((li, i) => {
+          li.classList.toggle("done", finished || i < active);
+          li.classList.toggle("active", i === active);
+        });
+        return STAGES[active];
+      }
+
       // Progress
       const totalMs = DELIVERY_MINUTES * 60 * 1000;
 
@@ -132,10 +159,11 @@
         const minsLeft = Math.max(0, Math.ceil((totalMs - elapsed) / 60000));
 
         document.getElementById("fill").style.width = pct + "%";
+        document.getElementById("marker").style.left = pct + "%";
+        document.getElementById("statusText").textContent = paintStages(pct);
 
         if (pct >= 100) {
           document.getElementById("headline").textContent = "Your pizza has landed!";
-          document.getElementById("statusText").textContent = "Delivered";
           document.getElementById("eta").textContent = "Arrival: now";
           return true;
         }
