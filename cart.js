@@ -1,6 +1,7 @@
 const KEY = "gfp_cart";
 const ORDER_KEY = "gfp_last_order";
 const TAX_RATE = 0.042;
+const MAX_QTY = 20;
 const money = (n) => "$" + n.toFixed(2);
 
 /* ---------- storage helpers ---------- */
@@ -35,7 +36,7 @@ function saveCart(cart) {
 export function addToCart({ id, name, price, size = "Regular", qty = 1 }) {
   const cart = getCart();
   const existing = cart.find((i) => i.id === id && i.size === size);
-  if (existing) existing.qty += qty;
+  if (existing) existing.qty = Math.min(MAX_QTY, existing.qty + qty);
   else cart.push({ id, name, price, size, qty });
   saveCart(cart);
   updateCartBadge({ animate: true });
@@ -146,6 +147,17 @@ function hookPlaceOrder(deliveryFee) {
 
 /* ---------- render the cart on checkout / pickup ---------- */
 
+function makeQtyButton(label, text, disabled, onClick) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "qty-btn";
+  btn.textContent = text;
+  btn.disabled = disabled;
+  btn.setAttribute("aria-label", label);
+  btn.addEventListener("click", onClick);
+  return btn;
+}
+
 export function renderCart({ deliveryFee = 0 } = {}) {
   const list = document.getElementById("items");
   if (!list) return;
@@ -160,7 +172,7 @@ export function renderCart({ deliveryFee = 0 } = {}) {
     row.className = "line";
 
     const left = document.createElement("div");
-    left.textContent = `${item.name} x${item.qty}`;
+    left.textContent = item.name;
     const small = document.createElement("small");
     small.textContent = item.size;
     left.append(small);
@@ -168,21 +180,54 @@ export function renderCart({ deliveryFee = 0 } = {}) {
     const right = document.createElement("div");
     right.className = "item-right";
 
+    // quantity stepper: [-] 2 [+]
+    const stepper = document.createElement("div");
+    stepper.className = "qty-stepper";
+
+    const minus = makeQtyButton(
+      `Decrease quantity of ${item.name}`,
+      "−",
+      item.qty <= 1,
+      () => {
+        item.qty = Math.max(1, item.qty - 1);
+        saveCart(cart);
+        renderCart({ deliveryFee });
+      }
+    );
+
+    const count = document.createElement("span");
+    count.className = "qty-count";
+    count.setAttribute("aria-live", "polite");
+    count.textContent = String(item.qty);
+
+    const plus = makeQtyButton(
+      `Increase quantity of ${item.name}`,
+      "+",
+      item.qty >= MAX_QTY,
+      () => {
+        item.qty = Math.min(MAX_QTY, item.qty + 1);
+        saveCart(cart);
+        renderCart({ deliveryFee });
+      }
+    );
+
+    stepper.append(minus, count, plus);
+
     const price = document.createElement("span");
     price.textContent = money(item.price * item.qty);
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "remove-btn";
-    btn.textContent = "Remove";
-    btn.setAttribute("aria-label", `Remove ${item.name}`);
-    btn.addEventListener("click", () => {
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-btn";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", `Remove ${item.name}`);
+    remove.addEventListener("click", () => {
       cart.splice(index, 1);
       saveCart(cart);
       renderCart({ deliveryFee });
     });
 
-    right.append(price, btn);
+    right.append(stepper, price, remove);
     row.append(left, right);
     list.append(row);
   });
