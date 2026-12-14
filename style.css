@@ -1202,3 +1202,143 @@ main::before {
   text-align: center;
   font-size: 16px;
 }
+/* ===== DESIGN + ANIMATION POLISH ===== */
+
+/* Floating pizza + alien */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-10px) rotate(3deg); }
+}
+
+.hero-right .pizza-planet {
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-left .alien {
+  animation: bob 4s ease-in-out infinite;
+}
+
+.box .floatingPizza,
+.plain .floatingPizza {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Hover lift on menu items + home cards */
+.item,
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.item:hover,
+.item:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 26px rgba(123, 120, 204, 0.6), 0 0 0 2px var(--purple);
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 28px rgba(105, 255, 195, 0.35), 0 0 0 2px var(--mint);
+}
+
+/* Popup pop-in */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.9) translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.modal:target {
+  animation: fade-in 0.2s ease-out;
+}
+
+.modal:target .sheet {
+  animation: pop-in 0.25s ease-out;
+}
+
+/* Pixel-style arcade buttons */
+.btn:not(.ghost),
+.place {
+  box-shadow: 4px 4px 0 var(--nav-on);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.btn:not(.ghost):hover,
+.place:not(:disabled):hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--nav-on);
+}
+
+.btn:not(.ghost):active,
+.place:not(:disabled):active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--nav-on);
+}
+
+.place:disabled {
+  box-shadow: none;
+}
+
+/* Scrolling banner ticker */
+.banner {
+  display: block;
+  padding: 6px 0;
+}
+
+.ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker 60s linear infinite;
+}
+
+.ticker-group {
+  flex-shrink: 0;
+  padding-right: 20px;
+}
+
+.banner:hover .ticker {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Respect "reduce motion" settings */
+@media (prefers-reduced-motion: reduce) {
+  .hero-right .pizza-planet,
+  .hero-left .alien,
+  .box .floatingPizza,
+  .plain .floatingPizza,
+  .ticker,
+  .modal:target,
+  .modal:target .sheet {
+    animation: none;
+  }
+
+  .item,
+  .card,
+  .btn,
+  .place {
+    transition: none;
+  }
+
+  .item:hover,
+  .card:hover,
+  .btn:not(.ghost):hover,
+  .btn:not(.ghost):active,
+  .place:not(:disabled):hover,
+  .place:not(:disabled):active {
+    transform: none;
+  }
+}
