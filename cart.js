@@ -84,6 +84,167 @@ if (typeof document !== "undefined") {
   });
 }
 
+/* ---------- flying pizza + "added to cart" toast (menu page) ---------- */
+
+const reducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+/* Copies the picture, arcs it up to the cart icon, and resolves when it lands. */
+export function flyToCart(sourceEl) {
+  const target =
+    document.querySelector("#nav .cart-link img") ||
+    document.querySelector("#nav .cart-link");
+  if (!sourceEl || !target || reducedMotion()) return Promise.resolve();
+
+  const from = sourceEl.getBoundingClientRect();
+  const to = target.getBoundingClientRect();
+  if (!from.width || !to.width) return Promise.resolve();
+
+  const clone = document.createElement("img");
+  if (!clone.animate) return Promise.resolve();
+
+  clone.src = sourceEl.currentSrc || sourceEl.src;
+  clone.alt = "";
+  clone.setAttribute("aria-hidden", "true");
+  Object.assign(clone.style, {
+    position: "fixed",
+    left: from.left + "px",
+    top: from.top + "px",
+    width: from.width + "px",
+    height: from.height + "px",
+    objectFit: "contain",
+    imageRendering: "pixelated",
+    pointerEvents: "none",
+    zIndex: "3000",
+    transformOrigin: "center"
+  });
+  document.body.append(clone);
+
+  const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+  const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+
+  const flight = clone.animate(
+    [
+      { transform: "translate(0, 0) scale(1) rotate(0deg)", opacity: 1 },
+      {
+        transform: `translate(${dx * 0.55}px, ${dy * 0.55 - 90}px) scale(0.55) rotate(180deg)`,
+        opacity: 1,
+        offset: 0.55
+      },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.12) rotate(360deg)`, opacity: 0.9 }
+    ],
+    { duration: 850, easing: "ease-in", fill: "forwards" }
+  );
+
+  return flight.finished.catch(() => {}).then(() => clone.remove());
+}
+
+function ensureToastStyles() {
+  if (document.getElementById("toastStyles")) return;
+  const style = document.createElement("style");
+  style.id = "toastStyles";
+  style.textContent = `
+    #toastHost {
+      position: fixed;
+      right: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: min(360px, calc(100vw - 40px));
+      padding: 10px 16px 10px 10px;
+      border: 2px solid var(--mint);
+      border-radius: 14px;
+      background: var(--paper);
+      color: var(--paper-ink);
+      box-shadow: 4px 4px 0 var(--nav-on);
+      font: 500 14px var(--font-body);
+      pointer-events: auto;
+      animation: toast-in 0.3s ease-out;
+    }
+    .toast img {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--tile);
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+    .toast-text { flex: 1; }
+    .toast a {
+      flex: none;
+      color: var(--purple-dark);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .toast-out { animation: toast-out 0.3s ease-in forwards; }
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateX(120%); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes toast-out {
+      from { opacity: 1; transform: none; }
+      to   { opacity: 0; transform: translateX(120%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .toast, .toast-out { animation: none; }
+    }
+  `;
+  document.head.append(style);
+}
+
+export function showToast({ message = "", image = "" } = {}) {
+  ensureToastStyles();
+
+  let host = document.getElementById("toastHost");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "toastHost";
+    host.setAttribute("aria-live", "polite");
+    document.body.append(host);
+  }
+
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.setAttribute("role", "status");
+
+  if (image) {
+    const img = document.createElement("img");
+    img.src = image;
+    img.alt = "";
+    toast.append(img);
+  }
+
+  const text = document.createElement("span");
+  text.className = "toast-text";
+  text.textContent = message;
+
+  const link = document.createElement("a");
+  link.href = "checkout.html";
+  link.textContent = "View cart";
+
+  toast.append(text, link);
+  host.append(toast);
+
+  // keep at most 3 on screen
+  while (host.children.length > 3) host.firstElementChild.remove();
+
+  setTimeout(() => {
+    toast.classList.add("toast-out");
+    setTimeout(() => toast.remove(), 300);
+  }, 3200);
+}
+
 /* ---------- last placed order (used by the tracking pages) ---------- */
 
 export function getLastOrder() {
