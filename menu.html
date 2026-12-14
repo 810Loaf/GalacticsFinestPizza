@@ -313,12 +313,9 @@
       </form>
     </div>
   </main>
-
   <!-- Add to cart -->
   <script type="module">
-    import { addToCart } from "./cart.js";
-
-    const addedMsg = document.getElementById("addedMsg");
+    import { addToCart, flyToCart, showToast } from "./cart.js";
 
     document.addEventListener("submit", (e) => {
       const form = e.target.closest(".sheet");
@@ -340,19 +337,31 @@
       if (extras.length) details.push("+ " + extras.map((x) => x.nextElementSibling.textContent).join(", "));
       if (note) details.push("Note: " + note);
 
-      addToCart({
+      const item = {
         id: form.elements.item.value + "|" + (sizeInput?.value || "") + "|" + extras.map((x) => x.value).join(",") + "|" + note,
         name,
         price,
         size: details.join(" · "),
         qty
-      });
+      };
 
-      if (addedMsg) addedMsg.textContent = `Added ${qty} × ${name} to your cart.`;
+      const pizzaImg = form.querySelector(".pic img");
+      const imgSrc = pizzaImg?.getAttribute("src") || "";
+
+      // start the flight now, while the popup is still open and the picture has a position
+      const flight = flyToCart(pizzaImg);
+
       form.reset();
       location.hash = "menu-top"; // closes the popup
+
+      // when the pizza lands, add it to the cart (the badge pops) and show the toast
+      flight.then(() => {
+        addToCart(item);
+        showToast({ message: `Added ${qty} × ${name} to your cart.`, image: imgSrc });
+      });
     });
   </script>
+
   <!-- Account / login nav (shared) -->
   <script type="module" src="auth.js"></script>
 </body>
