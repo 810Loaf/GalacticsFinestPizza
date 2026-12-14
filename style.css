@@ -1342,3 +1342,84 @@ main::before {
     transform: none;
   }
 }
+/* ORDER TRACKING: moving marker + stage labels */
+.progress-wrap {
+  position: relative;
+  margin-top: 36px;
+  padding-top: 34px;
+}
+
+.progress-wrap .progress {
+  margin-top: 0;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  transform: translateX(-50%);
+  transition: left 0.6s ease;
+  pointer-events: none;
+  animation: marker-spin 8s linear infinite;
+}
+
+@keyframes marker-spin {
+  to { rotate: 360deg; }
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font: 500 13px var(--font-body);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.stages li::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 0 auto 6px;
+  border: 2px solid var(--panel-edge);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.stages li.done {
+  color: var(--mint);
+}
+
+.stages li.done::before {
+  border-color: var(--mint);
+  background: var(--mint);
+}
+
+.stages li.active {
+  color: #fff;
+  font-weight: 700;
+}
+
+.stages li.active::before {
+  border-color: #fff;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgba(105, 255, 195, 0.35);
+}
+
+@media (max-width: 760px) {
+  .stages { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker {
+    animation: none;
+    transition: none;
+  }
+}
