@@ -1,10 +1,10 @@
-# GalacticsFinestPizza
-CSCI 380 Group Project
+Intro to Software Engineering (CSCI 380) 
+
+Group 7: Final Project
 Vivian You, Sahra Mizguchi, Jay Santiago, Jeffrey Cruz 
+              
+#GalacticsFinestPizza                                                                         
+This is our final version of our project. This is a website simulates an ordinary pizza ordering 
+website like pizza hut or dominoes, but with a fun outer space twist to it. 
 
-Intro to Software Engineering (CSCI 380) Final Project. 
-The website simulates an ordinary pizza ordering website, but with an outer space twist to it. 
-Currently transferring from Figma --> HTML&CSS.
-The datebase that is being used is "FireBase" under Jeffrey 
-
-12/12-13 - CLEAN UP ANY MINOR ISSUES 
+The backend that is being used is "FireBase" under Jeffrey 
