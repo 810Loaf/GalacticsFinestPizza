@@ -3,7 +3,7 @@ Intro to Software Engineering (CSCI 380)
 Group 7: Final Project
 Vivian You, Sahra Mizguchi, Jay Santiago, Jeffrey Cruz 
               
-- GalacticsFinestPizza -                                                                       
+"GalacticsFinestPizza"                                                                        
 This is our final version of our group project. This is a website simulates an ordinary pizza
 ordering website like pizza hut or dominoes, but with a fun outer space twist to it.
 
